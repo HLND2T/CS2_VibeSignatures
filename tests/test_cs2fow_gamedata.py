@@ -179,6 +179,37 @@ class TestCS2FOWGamedata(unittest.TestCase):
         self.assertEqual("1001", assignments["server_binary_size_windows"])
         self.assertEqual("999", assignments["server_binary_size_linux"])
 
+    def test_emits_engine_group_only_for_platforms_with_every_required_symbol(self) -> None:
+        yaml_data = self._yaml_data()
+        for _, (symbol, field) in self.module.ENGINE_SYMBOL_FIELDS.items():
+            yaml_data[symbol] = {"library": "engine", "linux": {field: "0x8"}, "windows": {field: "0x10"}}
+        del yaml_data["CFrameSnapshotManager_GetPackedEntity"]["windows"]
+        baseline = self._context()
+        context = GeneratorContext(
+            game_version=baseline.game_version,
+            binaries={**baseline.binaries, "engine": {"linux": {"size": 11044736, "crc32": "82c8122e"}}},
+            game_version_name=baseline.game_version_name,
+        )
+
+        with TemporaryDirectory() as temp_dir:
+            path = self._write_fixture(temp_dir)
+            updated, skipped, updated_symbols, _ = self.module.update(
+                yaml_data, {}, ["windows", "linux"], temp_dir, {}, True, context=context
+            )
+            raw = path.read_bytes()
+            assignments = self._assignments(raw.decode("utf-8-sig"))
+            self.module.update(yaml_data, {}, ["windows"], temp_dir, {}, context=context)
+            self.assertEqual(raw, path.read_bytes())
+
+        self.assertEqual("11044736", assignments["engine_binary_size_linux"])
+        self.assertEqual("2194149934", assignments["engine_binary_crc32_linux"])
+        self.assertEqual("8", assignments["snapshot_lookup_rva_linux"])
+        self.assertEqual("8", assignments["client_baseline_pending_offset_linux"])
+        self.assertNotIn("engine_binary_size_windows", assignments)
+        self.assertEqual(45, updated)
+        self.assertEqual(0, skipped)
+        self.assertEqual(45, len(updated_symbols))
+
     def test_rejects_missing_and_duplicate_assignments(self) -> None:
         for kwargs, message in (
             ({"omitted": "remove_entity_rva_linux"}, "missing assignments"),

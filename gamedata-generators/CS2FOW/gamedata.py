@@ -58,6 +58,19 @@ SYMBOL_FIELDS = {
     "smoke_start_time_offset": ("server", "SmokeVolume_m_flStartTime", "struct_member_offset"),
 }
 
+ENGINE_SYMBOL_FIELDS = {
+    "snapshot_lookup_rva": ("CFrameSnapshotManager_GetPackedEntity", "func_rva"),
+    "hltv_delta_cache_lookup_rva": ("CDeltaEntityCache_FindDeltaBits", "func_rva"),
+    "send_snapshot_job_rva": ("CServerSideClientBase_SendSnapshot_Job", "func_rva"),
+    "delete_frame_snapshot_rva": ("CFrameSnapshotManager_DeleteFrameSnapshot", "func_rva"),
+    "process_baseline_ack_rva": ("CServerSideClientBase_ProcessBaselineAck_Internal", "func_rva"),
+    "send_job_frame_offset": ("SendSnapshotJob_m_pFrame", "struct_member_offset"),
+    "client_baseline_snapshot_offset": ("CServerSideClientBase_m_pBaseline", "struct_member_offset"),
+    "client_baseline_tick_offset": ("CServerSideClientBase_m_nBaselineUpdateTick", "struct_member_offset"),
+    "client_baseline_pending_offset": ("CServerSideClientBase_m_BaselinesSent", "struct_member_offset"),
+}
+ENGINE_SECTION = "// Off-map position encoding (optional)."
+
 
 def _decimal(value, *, label):
     if isinstance(value, bool):
@@ -83,15 +96,14 @@ def _crc32_decimal(value, *, label):
     return str(parsed)
 
 
-def _binary_value(context, platform, metadata_name):
+def _binary_value(context, platform, metadata_name, module="server"):
     if context is None:
         raise ValueError("CS2FOW requires generator context")
-    server = context.binaries.get("server")
-    metadata = server.get(platform) if server else None
+    metadata = context.binaries.get(module, {}).get(platform)
     if not metadata or metadata_name not in metadata:
-        raise ValueError(f"snapshot binary metadata is missing: server.{platform}.{metadata_name}")
+        raise ValueError(f"snapshot binary metadata is missing: {module}.{platform}.{metadata_name}")
     value = metadata[metadata_name]
-    label = f"server.{platform}.{metadata_name}"
+    label = f"{module}.{platform}.{metadata_name}"
     if metadata_name == "crc32":
         return _crc32_decimal(value, label=label)
     return _decimal(value, label=label)
@@ -136,6 +148,51 @@ def _replacement_values(yaml_data, platforms, context):
             )
             metadata[key] = (value_name, platform)
     return replacements, metadata
+
+
+def _engine_replacement_values(yaml_data, platforms, context):
+    values = {}
+    for platform in dict.fromkeys(platforms):
+        if not all(
+            value_name in (yaml_data.get(symbol_name, {}).get(platform) or {})
+            for symbol_name, value_name in ENGINE_SYMBOL_FIELDS.values()
+        ):
+            continue
+        for metadata_name in BINARY_FIELDS.values():
+            values[f"engine_binary_{metadata_name}_{platform}"] = (
+                _binary_value(context, platform, metadata_name, "engine"),
+                "binary_metadata",
+                platform,
+            )
+        for prefix, (symbol_name, value_name) in ENGINE_SYMBOL_FIELDS.items():
+            values[f"{prefix}_{platform}"] = (
+                _symbol_value(yaml_data, platform, "engine", symbol_name, value_name),
+                value_name,
+                platform,
+            )
+    return values
+
+
+def _replace_engine_section(content, values, platforms):
+    lines = content.splitlines(keepends=True)
+    start = next((index for index, line in enumerate(lines) if line.rstrip("\r\n") == ENGINE_SECTION), None)
+    if start is None and not values:
+        return content
+    preserved = []
+    if start is not None:
+        suffixes = tuple(f"_{platform}" for platform in platforms)
+        for line in lines[start + 1 :]:
+            body, _ = _line_ending(line)
+            match = ASSIGNMENT_RE.fullmatch(body)
+            if match and not match["key"].endswith(suffixes):
+                preserved.append(body)
+        content = "".join(lines[:start])
+    if not values and not preserved:
+        return content
+    _, ending = _line_ending(lines[0])
+    ending = ending or "\n"
+    section = [ENGINE_SECTION, *preserved, *(f"{key}={value[0]}" for key, value in values.items())]
+    return content.rstrip("\r\n") + ending * 2 + ending.join(section) + ending
 
 
 def _line_ending(line):
@@ -201,13 +258,16 @@ def update(
 ):
     """Update the downloaded flat key=value compatibility file."""
     del func_lib_map, alias_to_name_map
+    platforms = tuple(platforms)
     gamedata_path = Path(output_dir) / GAMEDATA_PATH
     raw = gamedata_path.read_bytes()
     has_bom = raw.startswith(b"\xef\xbb\xbf")
     content = raw.decode("utf-8-sig" if has_bom else "utf-8")
     replacements, metadata = _replacement_values(yaml_data, platforms, context)
+    engine_values = _engine_replacement_values(yaml_data, platforms, context)
     updated_content = _replace_assignments(content, replacements)
     updated_content = _replace_version_line(updated_content, _version_name(context))
+    updated_content = _replace_engine_section(updated_content, engine_values, platforms)
     encoded = updated_content.encode("utf-8")
     gamedata_path.write_bytes((b"\xef\xbb\xbf" if has_bom else b"") + encoded)
 
@@ -216,4 +276,8 @@ def update(
         updated_symbols = [
             {"name": key, "type": metadata[key][0], "platform": metadata[key][1]} for key in replacements
         ]
-    return len(replacements), 0, updated_symbols, []
+        updated_symbols.extend(
+            {"name": key, "type": value_type, "platform": platform}
+            for key, (_, value_type, platform) in engine_values.items()
+        )
+    return len(replacements) + len(engine_values), 0, updated_symbols, []

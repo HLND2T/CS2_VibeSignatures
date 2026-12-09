@@ -3338,6 +3338,26 @@ modules:
         expected_input:
           - CServerSideClientBase_vtable.{platform}.yaml
           - CDelayedCall2_CServerSideClientBase_ProcessBaselineAckCall_vtable.{platform}.yaml
+      - name: find-CS2FOW-SnapshotNetworking
+        expected_output:
+          - CServerSideClientBase_SendSnapshot_Job.{platform}.yaml
+          - CFrameSnapshotManager_DeleteFrameSnapshot.{platform}.yaml
+          - CServerSideClientBase_ProcessBaselineAck_Internal.{platform}.yaml
+          - CServerSideClientBase_m_pBaseline.{platform}.yaml
+          - CServerSideClientBase_m_nBaselineUpdateTick.{platform}.yaml
+          - CServerSideClientBase_m_BaselinesSent.{platform}.yaml
+          - SendSnapshotJob_m_pFrame.{platform}.yaml
+          - CFrameSnapshot_m_nTickCount.{platform}.yaml
+          - CFrameSnapshot_m_pEntityBlocks.{platform}.yaml
+          - CFrameSnapshot_m_nNumEntities.{platform}.yaml
+          - PackedEntity_m_pServerClass.{platform}.yaml
+          - PackedEntity_m_pChangeFrameList.{platform}.yaml
+          - PackedEntity_m_nRefCount.{platform}.yaml
+          - PackedEntity_m_pSerializedEntity.{platform}.yaml
+          - ServerClass_m_flattenedSerializer.{platform}.yaml
+        optional_output:
+          - CFrameSnapshotManager_GetPackedEntity.{platform}.yaml
+          - CDeltaEntityCache_FindDeltaBits.{platform}.yaml
       - name: find-CServerSideClientBase_ProcessSplitPlayerConnectInternal
         expected_output:
           - CServerSideClientBase_ProcessSplitPlayerConnectInternal.{platform}.yaml
@@ -5477,6 +5497,106 @@ modules:
         category: vfunc
         alias:
           - CServerSideClientBase::ProcessBaselineAck
+      - name: CFrameSnapshotManager_GetPackedEntity
+        category: func
+        alias:
+          - CFrameSnapshotManager::GetPackedEntity
+      - name: CDeltaEntityCache_FindDeltaBits
+        category: func
+        alias:
+          - CDeltaEntityCache::FindDeltaBits
+      - name: CServerSideClientBase_SendSnapshot_Job
+        category: func
+        alias:
+          - CServerSideClientBase::SendSnapshot_Job
+      - name: CFrameSnapshotManager_DeleteFrameSnapshot
+        category: func
+        alias:
+          - CFrameSnapshotManager::DeleteFrameSnapshot
+      - name: CServerSideClientBase_ProcessBaselineAck_Internal
+        category: func
+        alias:
+          - CServerSideClientBase::ProcessBaselineAck_Internal
+      - name: CServerSideClientBase_m_pBaseline
+        category: structmember
+        struct: CServerSideClientBase
+        member: m_pBaseline
+        alias:
+          - CServerSideClientBase::m_pBaseline
+      - name: CServerSideClientBase_m_nBaselineUpdateTick
+        category: structmember
+        struct: CServerSideClientBase
+        member: m_nBaselineUpdateTick
+        alias:
+          - CServerSideClientBase::m_nBaselineUpdateTick
+      - name: CServerSideClientBase_m_BaselinesSent
+        category: structmember
+        struct: CServerSideClientBase
+        member: m_BaselinesSent
+        alias:
+          - CServerSideClientBase::m_BaselinesSent
+      - name: SendSnapshotJob
+        category: struct
+      - name: SendSnapshotJob_m_pFrame
+        category: structmember
+        struct: SendSnapshotJob
+        member: m_pFrame
+        alias:
+          - SendSnapshotJob::m_pFrame
+      - name: CFrameSnapshot
+        category: struct
+      - name: CFrameSnapshot_m_nTickCount
+        category: structmember
+        struct: CFrameSnapshot
+        member: m_nTickCount
+        alias:
+          - CFrameSnapshot::m_nTickCount
+      - name: CFrameSnapshot_m_pEntityBlocks
+        category: structmember
+        struct: CFrameSnapshot
+        member: m_pEntityBlocks
+        alias:
+          - CFrameSnapshot::m_pEntityBlocks
+      - name: CFrameSnapshot_m_nNumEntities
+        category: structmember
+        struct: CFrameSnapshot
+        member: m_nNumEntities
+        alias:
+          - CFrameSnapshot::m_nNumEntities
+      - name: PackedEntity
+        category: struct
+      - name: PackedEntity_m_pServerClass
+        category: structmember
+        struct: PackedEntity
+        member: m_pServerClass
+        alias:
+          - PackedEntity::m_pServerClass
+      - name: PackedEntity_m_pChangeFrameList
+        category: structmember
+        struct: PackedEntity
+        member: m_pChangeFrameList
+        alias:
+          - PackedEntity::m_pChangeFrameList
+      - name: PackedEntity_m_nRefCount
+        category: structmember
+        struct: PackedEntity
+        member: m_nRefCount
+        alias:
+          - PackedEntity::m_nRefCount
+      - name: PackedEntity_m_pSerializedEntity
+        category: structmember
+        struct: PackedEntity
+        member: m_pSerializedEntity
+        alias:
+          - PackedEntity::m_pSerializedEntity
+      - name: ServerClass
+        category: struct
+      - name: ServerClass_m_flattenedSerializer
+        category: structmember
+        struct: ServerClass
+        member: m_flattenedSerializer
+        alias:
+          - ServerClass::m_flattenedSerializer
       - name: CServerSideClientBase_ProcessSplitPlayerConnectInternal
         category: func
         alias:
