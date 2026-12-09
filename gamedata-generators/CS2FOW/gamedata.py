@@ -68,6 +68,14 @@ ENGINE_SYMBOL_FIELDS = {
     "client_baseline_snapshot_offset": ("CServerSideClientBase_m_pBaseline", "struct_member_offset"),
     "client_baseline_tick_offset": ("CServerSideClientBase_m_nBaselineUpdateTick", "struct_member_offset"),
     "client_baseline_pending_offset": ("CServerSideClientBase_m_BaselinesSent", "struct_member_offset"),
+    "snapshot_tick_offset": ("CFrameSnapshot_m_nTickCount", "struct_member_offset"),
+    "snapshot_entity_blocks_offset": ("CFrameSnapshot_m_pEntityBlocks", "struct_member_offset"),
+    "snapshot_entity_count_offset": ("CFrameSnapshot_m_nNumEntities", "struct_member_offset"),
+    "packed_entity_server_class_offset": ("PackedEntity_m_pServerClass", "struct_member_offset"),
+    "packed_entity_change_frame_list_offset": ("PackedEntity_m_pChangeFrameList", "struct_member_offset"),
+    "packed_entity_ref_count_offset": ("PackedEntity_m_nRefCount", "struct_member_offset"),
+    "packed_entity_serialized_entity_offset": ("PackedEntity_m_pSerializedEntity", "struct_member_offset"),
+    "server_class_flattened_serializer_offset": ("ServerClass_m_flattenedSerializer", "struct_member_offset"),
 }
 ENGINE_SECTION = "// Off-map position encoding (optional)."
 
@@ -153,10 +161,12 @@ def _replacement_values(yaml_data, platforms, context):
 def _engine_replacement_values(yaml_data, platforms, context):
     values = {}
     for platform in dict.fromkeys(platforms):
-        if not all(
-            value_name in (yaml_data.get(symbol_name, {}).get(platform) or {})
-            for symbol_name, value_name in ENGINE_SYMBOL_FIELDS.values()
-        ):
+        available_fields = {
+            prefix: (symbol_name, value_name)
+            for prefix, (symbol_name, value_name) in ENGINE_SYMBOL_FIELDS.items()
+            if value_name in (yaml_data.get(symbol_name, {}).get(platform) or {})
+        }
+        if not available_fields:
             continue
         for metadata_name in BINARY_FIELDS.values():
             values[f"engine_binary_{metadata_name}_{platform}"] = (
@@ -164,7 +174,7 @@ def _engine_replacement_values(yaml_data, platforms, context):
                 "binary_metadata",
                 platform,
             )
-        for prefix, (symbol_name, value_name) in ENGINE_SYMBOL_FIELDS.items():
+        for prefix, (symbol_name, value_name) in available_fields.items():
             values[f"{prefix}_{platform}"] = (
                 _symbol_value(yaml_data, platform, "engine", symbol_name, value_name),
                 value_name,
