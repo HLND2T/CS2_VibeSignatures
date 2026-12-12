@@ -401,6 +401,12 @@ modules:
           - CNetChan_ProcessMessages.{platform}.yaml
         expected_input:
           - CNetChan_vtable.{platform}.yaml
+      - name: find-CNetChan_InstallMessageFilter
+        expected_output:
+          - CNetChan_InstallMessageFilter.{platform}.yaml
+        expected_input:
+          - CNetChan_vtable.{platform}.yaml
+          - CNetChan_ProcessMessages.{platform}.yaml
       - name: find-CNetChan_ParseMessagesDemo
         expected_output:
           - CNetChan_ParseMessagesDemo.{platform}.yaml
@@ -619,6 +625,11 @@ modules:
       - name: CNetChan_vtable
         category: vtable
         shared: true
+      - name: CNetChan_InstallMessageFilter
+        category: vfunc
+        alias:
+          - CNetChan::InstallMessageFilter
+          - INetChannel::InstallMessageFilter
       - name: CNetChan_SendDataInternal
         category: func
       - name: CNetChan_SendData
