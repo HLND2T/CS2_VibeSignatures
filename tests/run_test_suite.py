@@ -64,6 +64,7 @@ UNIT_MODULES = frozenset(
         "test_bootstrap_publish_retry",
         "test_bump_download",
         "test_bump_publish_retry",
+        "test_cnetchan_install_message_filter_preprocessor",
         "test_cnetworkmessages_dtor_preprocessor",
         "test_cnetworkmessages_find_message_preprocessor",
         "test_cnetworkmessages_registration_pair_preprocessor",
