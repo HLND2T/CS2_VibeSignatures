@@ -1,0 +1,108 @@
+func_name: CServerSideClient_Connect
+func_va: '0x540d80'
+disasm_code: |-
+  .text:0000000000540D80                 push    rbp
+  .text:0000000000540D81                 movzx   r9d, r9b
+  .text:0000000000540D85                 mov     rbp, rsp
+  .text:0000000000540D88                 push    r15
+  .text:0000000000540D8A                 push    r14
+  .text:0000000000540D8C                 push    r13
+  .text:0000000000540D8E                 push    r12
+  .text:0000000000540D90                 push    rbx
+  .text:0000000000540D91                 mov     rbx, rdi
+  .text:0000000000540D94                 sub     rsp, 20h
+  .text:0000000000540D98                 mov     eax, [rbp+arg_0]
+  .text:0000000000540D9B                 push    rax
+  .text:0000000000540D9C                 call    sub_52A8D0
+  .text:0000000000540DA1                 mov     eax, [rbx+48h]
+  .text:0000000000540DA4                 lea     r9, aNone; "none"
+  .text:0000000000540DAB                 mov     rdi, [rbx+58h]
+  .text:0000000000540DAF                 movzx   r14d, byte ptr [rbx+0A0h]
+  .text:0000000000540DB7                 mov     [rbx+0E18h], eax
+  .text:0000000000540DBD                 lea     rax, qword_D1CE50
+  .text:0000000000540DC4                 mov     r12, [rax]
+  .text:0000000000540DC7                 mov     rax, [r12]
+  .text:0000000000540DCB                 mov     rax, [rax+58h]
+  .text:0000000000540DCF                 mov     [rbp+var_38], rax
+  .text:0000000000540DD3                 pop     rax
+  .text:0000000000540DD4                 pop     rdx
+  .text:0000000000540DD5                 test    rdi, rdi
+  .text:0000000000540DD8                 jz      short loc_540DE3
+  .text:0000000000540DDA                 mov     rax, [rdi]
+  .text:0000000000540DDD                 call    qword ptr [rax+8]  ; 8h = INetChannel_GetAddress
+  .text:0000000000540DE0                 mov     r9, rax
+  .text:0000000000540DE3                 mov     [rbp+var_40], r9
+  .text:0000000000540DE7                 lea     r13, src
+  .text:0000000000540DEE                 mov     rdi, rbx
+  .text:0000000000540DF1                 call    sub_52D1E0
+  .text:0000000000540DF6                 mov     rdi, rbx
+  .text:0000000000540DF9                 mov     r15, [rax]
+  .text:0000000000540DFC                 test    r15, r15
+  .text:0000000000540DFF                 cmovz   r15, r13
+  .text:0000000000540E03                 call    sub_52D050
+  .text:0000000000540E08                 mov     rdx, [rbx+40h]
+  .text:0000000000540E0C                 mov     rdi, r12
+  .text:0000000000540E0F                 mov     esi, [rbx+48h]
+  .text:0000000000540E12                 mov     rcx, rax
+  .text:0000000000540E15                 mov     [rbp+arg_0], r14d
+  .text:0000000000540E19                 mov     r8, r15
+  .text:0000000000540E1C                 mov     r9, [rbp+var_40]
+  .text:0000000000540E20                 mov     rax, [rbp+var_38]
+  .text:0000000000540E24                 test    rdx, rdx
+  .text:0000000000540E27                 cmovz   rdx, r13
+  .text:0000000000540E2B                 lea     rsp, [rbp-28h]
+  .text:0000000000540E2F                 pop     rbx
+  .text:0000000000540E30                 pop     r12
+  .text:0000000000540E32                 pop     r13
+  .text:0000000000540E34                 pop     r14
+  .text:0000000000540E36                 pop     r15
+  .text:0000000000540E38                 pop     rbp
+  .text:0000000000540E39                 jmp     rax
+procedure: |-
+  __int64 __fastcall CServerSideClient_Connect(
+          __int64 a1,
+          __int64 a2,
+          int a3,
+          int a4,
+          int a5,
+          unsigned __int8 a6,
+          int a7)
+  {
+    __int64 v8; // rcx
+    __int64 v9; // r8
+    const char *v10; // r9
+    __int64 v11; // rdi
+    _QWORD *v12; // r12
+    __int64 v13; // rdx
+    const char *v14; // r15
+    __int64 v15; // rax
+    const char *v16; // rdx
+    __int64 v18; // [rsp+0h] [rbp-48h]
+    const char *v19; // [rsp+8h] [rbp-40h]
+    __int64 (__fastcall *v20)(_QWORD *, _QWORD, const char *, __int64, const char *, const char *); // [rsp+10h] [rbp-38h]
+
+    sub_52A8D0(a1, a2, a3, a4, a5, a6, a7);
+    v10 = "none";
+    v11 = *(_QWORD *)(a1 + 88);
+    *(_DWORD *)(a1 + 3608) = *(_DWORD *)(a1 + 72);
+    v12 = qword_D1CE50;
+    v20 = *(__int64 (__fastcall **)(_QWORD *, _QWORD, const char *, __int64, const char *, const char *))(*qword_D1CE50 + 88LL);
+    v13 = v18;
+    if ( v11 )
+      v10 = (const char *)(*(__int64 (__fastcall **)(__int64, __int64, __int64, __int64, __int64, const char *))(*(_QWORD *)v11 + 8LL))(
+                            v11,
+                            a2,
+                            v18,
+                            v8,
+                            v9,
+                            "none"); // 8LL = 0x8 = INetChannel_GetAddress
+    v19 = v10;
+    v14 = *(const char **)sub_52D1E0(a1, a2, v13);
+    if ( !v14 )
+      v14 = &src;
+    v15 = sub_52D050(a1);
+    v16 = *(const char **)(a1 + 64);
+    if ( !v16 )
+      v16 = &src;
+    return v20(v12, *(unsigned int *)(a1 + 72), v16, v15, v14, v19);
+  }

@@ -1,0 +1,98 @@
+func_name: CServerSideClient_Connect
+func_va: '0x1800b9a40'
+disasm_code: |-
+  .text:00000001800B9A40                 mov     [rsp+arg_0], rbx
+  .text:00000001800B9A45                 mov     [rsp+arg_8], rbp
+  .text:00000001800B9A4A                 mov     [rsp+arg_10], rsi
+  .text:00000001800B9A4F                 push    rdi
+  .text:00000001800B9A50                 push    r14
+  .text:00000001800B9A52                 push    r15
+  .text:00000001800B9A54                 sub     rsp, 40h
+  .text:00000001800B9A58                 mov     eax, [rsp+58h+arg_30]
+  .text:00000001800B9A5F                 mov     rbx, rcx
+  .text:00000001800B9A62                 mov     [rsp+58h+var_28], eax
+  .text:00000001800B9A66                 movzx   eax, byte ptr [rsp+58h+arg_28]
+  .text:00000001800B9A6E                 mov     [rsp+58h+var_30], al
+  .text:00000001800B9A72                 mov     rax, [rsp+58h+arg_20]
+  .text:00000001800B9A7A                 mov     [rsp+58h+var_38], rax
+  .text:00000001800B9A7F                 call    sub_1800C3170
+  .text:00000001800B9A84                 mov     eax, [rbx+48h]
+  .text:00000001800B9A87                 movzx   r15d, byte ptr [rbx+0A0h]
+  .text:00000001800B9A8F                 mov     [rbx+0E20h], eax
+  .text:00000001800B9A95                 mov     rax, cs:qword_18072B218
+  .text:00000001800B9A9C                 mov     rcx, [rax]
+  .text:00000001800B9A9F                 mov     r14, [rcx+58h]
+  .text:00000001800B9AA3                 mov     rcx, [rbx+58h]
+  .text:00000001800B9AA7                 test    rcx, rcx
+  .text:00000001800B9AAA                 jz      short loc_1800B9AB7
+  .text:00000001800B9AAC                 mov     rax, [rcx]
+  .text:00000001800B9AAF                 call    qword ptr [rax+8]  ; 8h = INetChannel_GetAddress
+  .text:00000001800B9AB2                 mov     rsi, rax
+  .text:00000001800B9AB5                 jmp     short loc_1800B9ABE
+  .text:00000001800B9AB7                 lea     rsi, aNone_1; "none"
+  .text:00000001800B9ABE                 mov     rcx, rbx
+  .text:00000001800B9AC1                 call    sub_1800C89C0
+  .text:00000001800B9AC6                 lea     rdi, unk_1805C1E4F
+  .text:00000001800B9ACD                 mov     rbp, rdi
+  .text:00000001800B9AD0                 mov     rcx, [rax]
+  .text:00000001800B9AD3                 mov     rax, [rbx]
+  .text:00000001800B9AD6                 test    rcx, rcx
+  .text:00000001800B9AD9                 cmovnz  rbp, rcx
+  .text:00000001800B9ADD                 mov     rcx, rbx
+  .text:00000001800B9AE0                 call    qword ptr [rax+88h]
+  .text:00000001800B9AE6                 test    al, al
+  .text:00000001800B9AE8                 jz      short loc_1800B9AEF
+  .text:00000001800B9AEA                 xor     r9d, r9d
+  .text:00000001800B9AED                 jmp     short loc_1800B9AF6
+  .text:00000001800B9AEF                 mov     r9, [rbx+0ABh]
+  .text:00000001800B9AF6                 mov     rax, [rbx+40h]
+  .text:00000001800B9AFA                 mov     edx, [rbx+48h]
+  .text:00000001800B9AFD                 test    rax, rax
+  .text:00000001800B9B00                 mov     rcx, cs:qword_18072B218
+  .text:00000001800B9B07                 cmovnz  rdi, rax
+  .text:00000001800B9B0B                 mov     byte ptr [rsp+58h+arg_30], r15b
+  .text:00000001800B9B13                 mov     r8, rdi
+  .text:00000001800B9B16                 mov     [rsp+58h+arg_28], rsi
+  .text:00000001800B9B1E                 mov     [rsp+58h+arg_20], rbp
+  .text:00000001800B9B26                 mov     rax, r14
+  .text:00000001800B9B29                 mov     rbx, [rsp+58h+arg_0]
+  .text:00000001800B9B2E                 mov     rbp, [rsp+58h+arg_8]
+  .text:00000001800B9B33                 mov     rsi, [rsp+58h+arg_10]
+  .text:00000001800B9B38                 add     rsp, 40h
+  .text:00000001800B9B3C                 pop     r15
+  .text:00000001800B9B3E                 pop     r14
+  .text:00000001800B9B40                 pop     rdi
+  .text:00000001800B9B41                 jmp     rax
+procedure: |-
+  __int64 __fastcall CServerSideClient_Connect(__int64 a1, int a2, int a3, int a4, __int64 a5, __int64 a6, int a7)
+  {
+    __int64 (__fastcall *v8)(__int64, _QWORD, void *, __int64, void *, const char *); // r14
+    __int64 v9; // rcx
+    const char *v10; // rsi
+    void **v11; // rax
+    void *v12; // rdi
+    void *v13; // rbp
+    __int64 v14; // r9
+
+    sub_1800C3170(a1, a2, a3, a4, a5, a6, a7);
+    *(_DWORD *)(a1 + 3616) = *(_DWORD *)(a1 + 72);
+    v8 = *(__int64 (__fastcall **)(__int64, _QWORD, void *, __int64, void *, const char *))(*(_QWORD *)qword_18072B218
+                                                                                          + 88LL);
+    v9 = *(_QWORD *)(a1 + 88);
+    if ( v9 )
+      v10 = (const char *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v9 + 8LL))(v9); // 8LL = 0x8 = INetChannel_GetAddress
+    else
+      v10 = "none";
+    v11 = (void **)sub_1800C89C0(a1);
+    v12 = &unk_1805C1E4F;
+    v13 = &unk_1805C1E4F;
+    if ( *v11 )
+      v13 = *v11;
+    if ( (*(unsigned __int8 (__fastcall **)(__int64))(*(_QWORD *)a1 + 136LL))(a1) )
+      v14 = 0;
+    else
+      v14 = *(_QWORD *)(a1 + 171);
+    if ( *(_QWORD *)(a1 + 64) )
+      v12 = *(void **)(a1 + 64);
+    return v8(qword_18072B218, *(unsigned int *)(a1 + 72), v12, v14, v13, v10);
+  }
