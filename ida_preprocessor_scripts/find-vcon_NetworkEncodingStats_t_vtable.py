@@ -15,9 +15,19 @@ async def preprocess_skill(
         vtable_class_names=[CLASS_NAME],
         platform=platform,
         image_base=image_base,
-        generate_yaml_desired_fields=[(CLASS_NAME, [
-            "vtable_class", "vtable_symbol", "vtable_va", "vtable_rva",
-            "vtable_size", "vtable_numvfunc", "vtable_entries",
-        ])],
+        generate_yaml_desired_fields=[
+            (
+                CLASS_NAME,
+                [
+                    "vtable_class",
+                    "vtable_symbol",
+                    "vtable_va",
+                    "vtable_rva",
+                    "vtable_size",
+                    "vtable_numvfunc",
+                    "vtable_entries",
+                ],
+            )
+        ],
         debug=debug,
     )

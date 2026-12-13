@@ -8,8 +8,15 @@ from ida_analyze_util import preprocess_common_skill
 
 
 async def find_netchan_vfunc(
-    session, expected_outputs, old_yaml_map, new_binary_dir, platform, image_base,
-    func_name, anchor, debug=False,
+    session,
+    expected_outputs,
+    old_yaml_map,
+    new_binary_dir,
+    platform,
+    image_base,
+    func_name,
+    anchor,
+    debug=False,
 ):
     path = Path(new_binary_dir) / f"{anchor}.{platform}.yaml"
     try:
@@ -33,9 +40,20 @@ async def find_netchan_vfunc(
         func_names=[func_name],
         func_xrefs=[{"func_name": func_name, "xref_gvs": [str(data["vtable_va"])]}],
         func_vtable_relations=[(func_name, "CNetChan")],
-        generate_yaml_desired_fields=[(func_name, [
-            "func_name", "func_va", "func_rva", "func_size", "func_sig",
-            "vtable_name", "vfunc_offset", "vfunc_index",
-        ])],
+        generate_yaml_desired_fields=[
+            (
+                func_name,
+                [
+                    "func_name",
+                    "func_va",
+                    "func_rva",
+                    "func_size",
+                    "func_sig",
+                    "vtable_name",
+                    "vfunc_offset",
+                    "vfunc_index",
+                ],
+            )
+        ],
         debug=debug,
     )
