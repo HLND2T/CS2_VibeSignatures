@@ -25,9 +25,12 @@ GENERATE_YAML_DESIRED_FIELDS = [
 async def _repair_linux_callback_entry(session, index, debug):
     # The raw vtable can point past a fatal assertion that IDA treated as returning.
     code = f"""
-import ida_auto, ida_bytes, ida_funcs, ida_idaapi, ida_name, idc, json
+import ida_idaapi, ida_name, json
 
 def repair(table, index):
+    # MCP py_eval executes with separate globals and locals.
+    import ida_auto, ida_bytes, ida_funcs, ida_idaapi, idc
+
     if table == ida_idaapi.BADADDR:
         return False
     pointer_size = 8
