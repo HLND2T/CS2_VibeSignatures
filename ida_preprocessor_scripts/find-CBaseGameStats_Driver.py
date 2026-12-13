@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """Find the CBaseGameStats_Driver vtable by its RTTI class name."""
 
+import inspect
+
 from ida_analyze_util import _read_inherited_vfunc_index, preprocess_common_skill
 from ida_preprocessor_scripts._direct_branch_target_common import _call_py_eval_json
+from ida_preprocessor_scripts._elf_import_common import (
+    _read_elf_import_bindings,
+    _resolve_imported_comparison_names,
+)
 
 
 TARGET_CLASS_NAMES = ["CBaseGameStats_Driver"]
@@ -24,50 +30,13 @@ GENERATE_YAML_DESIRED_FIELDS = [
 
 async def _repair_linux_callback_entry(session, index, debug):
     # The raw vtable can point past a fatal assertion that IDA treated as returning.
-    code = f"""
+    code = inspect.getsource(_read_elf_import_bindings) + "\n" + inspect.getsource(_resolve_imported_comparison_names)
+    code += f"""
 import ida_idaapi, ida_name, json
 
-def resolves_fatal_assert_import(target_ea, assert_name):
-    import ida_bytes, ida_nalt, ida_segment, ida_ua
-
-    plt = ida_segment.getseg(target_ea)
-    if plt is None or ida_segment.get_segm_name(plt) not in (".plt", ".plt.sec", ".plt.got"):
-        return False
-
-    jump_ea = target_ea
-    # This ELF's PLT can load an import index into r11d before the jump.
-    mov_r11d_immediate = bytes.fromhex("41 bb")
-    if ida_bytes.get_bytes(jump_ea, len(mov_r11d_immediate)) == mov_r11d_immediate:
-        mov = ida_ua.insn_t()
-        jump_ea += ida_ua.decode_insn(mov, jump_ea)
-    jump = ida_ua.insn_t()
-    size = ida_ua.decode_insn(jump, jump_ea)
-    rip_relative_jump = bytes.fromhex("ff 25")
-    if (
-        not size
-        or jump_ea + size > plt.end_ea
-        or ida_bytes.get_bytes(jump_ea, len(rip_relative_jump)) != rip_relative_jump
-        or jump.ops[0].type != ida_ua.o_mem
-    ):
-        return False
-
-    got_ea = jump.ops[0].addr
-    got = ida_segment.getseg(got_ea)
-    if got is None or ida_segment.get_segm_name(got) not in (".got", ".got.plt"):
-        return False
-    import_ea = ida_bytes.get_qword(got_ea)
-
-    def keep_searching(ea, name, _ordinal):
-        return not (ea in (got_ea, import_ea) and name and assert_name in name)
-
-    for module_index in range(ida_nalt.get_import_module_qty()):
-        if ida_nalt.enum_import_names(module_index, keep_searching) == 0:
-            return True
-    return False
-
-def repair(table, index, resolves_fatal_assert_import):
+def repair(table, index, read_elf_imports, resolve_imports):
     # MCP py_eval executes with separate globals and locals.
-    import ida_auto, ida_bytes, ida_funcs, ida_idaapi, idc
+    import ida_auto, ida_bytes, ida_funcs, ida_idaapi, ida_loader, ida_nalt, idc
 
     if table == ida_idaapi.BADADDR:
         return "vtable symbol _ZTV21CBaseGameStats_Driver was not found"
@@ -91,11 +60,28 @@ def repair(table, index, resolves_fatal_assert_import):
             prev, mnemonic, operand_type
         )
     target_ea = idc.get_operand_value(prev, 0)
-    target = idc.get_name(target_ea)
-    assert_name = "Assert_ConditionFailed_Fatal"
-    if assert_name not in target and not resolves_fatal_assert_import(target_ea, assert_name):
-        return context + ": call at %#x targets %r (%#x), could not verify %s import" % (
-            prev, target, target_ea, assert_name
+    # A lazy GOT slot can still point at the PLT resolver in a clean Linux IDB.
+    paths = [ida_loader.get_path(ida_loader.PATH_TYPE_CMD), ida_nalt.get_input_file_path()]
+    try:
+        elf = read_elf_imports(
+            [path for path in paths if path and not path.lower().endswith((".idb", ".i64"))],
+            ida_nalt.get_imagebase(),
+            ida_nalt.retrieve_input_file_md5(),
+        )
+        imports = resolve_imports(target_ea, dict(), elf)
+    except (OSError, ValueError) as exc:
+        return context + ": ELF import lookup for %#x failed: %s" % (target_ea, exc)
+    fatal_assert_names = (
+        "_Z28Assert_ConditionFailed_FatalRK34_AssertCompileTimeConstantStruct_tPKcz",
+        "_Z28Assert_ConditionFailed_FatalRK34_AssertCompileTimeConstantStruct_t",
+    )
+    if (
+        len(imports) != 1
+        or imports[0].get("binding_kind") != "elf_relocation"
+        or imports[0].get("name") not in fatal_assert_names
+    ):
+        return context + ": call at %#x targets %r (%#x), expected Assert_ConditionFailed_Fatal, got %r" % (
+            prev, idc.get_name(target_ea), target_ea, imports
         )
     if not ida_funcs.set_func_end(start, entry):
         return context + ": IDA could not shorten the containing function"
@@ -111,7 +97,7 @@ def repair(table, index, resolves_fatal_assert_import):
     return None
 
 table = ida_name.get_name_ea(ida_idaapi.BADADDR, "_ZTV21CBaseGameStats_Driver")
-result = json.dumps(dict(failure=repair(table, {index}, resolves_fatal_assert_import)))
+result = json.dumps(dict(failure=repair(table, {index}, _read_elf_import_bindings, _resolve_imported_comparison_names)))
 """
     result = await _call_py_eval_json(session, code, debug=debug, error_label="Linux callback repair py_eval")
     if isinstance(result, dict) and "failure" in result:
