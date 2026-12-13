@@ -2607,6 +2607,17 @@ modules:
           - CServerSideClientBase_Connect.{platform}.yaml
         expected_input:
           - CServerSideClientBase_vtable.{platform}.yaml
+      - name: find-CServerSideClient_Connect
+        expected_output:
+          - CServerSideClient_Connect.{platform}.yaml
+        expected_input:
+          - CServerSideClientBase_Connect.{platform}.yaml
+          - CServerSideClient_vtable.{platform}.yaml
+      - name: find-CServerSideClient_Connect-decompiles
+        expected_output:
+          - INetChannel_GetAddress.{platform}.yaml
+        expected_input:
+          - CServerSideClient_Connect.{platform}.yaml
       - name: find-CServerSideClientBase_GetPlayerInfo
         expected_output:
           - CServerSideClientBase_GetPlayerInfo.{platform}.yaml
@@ -4024,6 +4035,10 @@ modules:
         category: vfunc
         alias:
           - INetChannel::GetName
+      - name: INetChannel_GetAddress
+        category: vfunc
+        alias:
+          - INetChannel::GetAddress
       - name: INetChannel_GetTotalData
         category: vfunc
         alias:
@@ -5658,6 +5673,10 @@ modules:
         category: vfunc
         alias:
           - CServerSideClientBase::Connect
+      - name: CServerSideClient_Connect
+        category: vfunc
+        alias:
+          - CServerSideClient::Connect
       - name: CServerSideClientBase
         category: struct
       - name: CServerSideClientBase_m_nClientSlot
