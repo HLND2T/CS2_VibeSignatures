@@ -1,0 +1,143 @@
+func_name: CBaseGameStats_Driver_UpdatePerfStats
+func_va: '0x180a1eb90'
+disasm_code: |-
+  .text:0000000180A1EB90                 mov     [rsp+arg_18], rbx
+  .text:0000000180A1EB95                 push    rdi
+  .text:0000000180A1EB96                 sub     rsp, 40h
+  .text:0000000180A1EB9A                 movaps  [rsp+48h+var_18], xmm6
+  .text:0000000180A1EB9F                 mov     rdi, rcx
+  .text:0000000180A1EBA2                 call    cs:Plat_FloatTime
+  .text:0000000180A1EBA8                 movss   xmm1, dword ptr [rdi+12E0h]
+  .text:0000000180A1EBB0                 xorps   xmm6, xmm6
+  .text:0000000180A1EBB3                 ucomiss xmm1, cs:dword_181AC7F2C
+  .text:0000000180A1EBBA                 movss   xmm2, cs:dword_181AC7EF4
+  .text:0000000180A1EBC2                 cvtsd2ss xmm6, xmm0
+  .text:0000000180A1EBC6                 jp      short loc_180A1EBCA
+  .text:0000000180A1EBC8                 jz      short loc_180A1EBDA
+  .text:0000000180A1EBCA                 movaps  xmm0, xmm6
+  .text:0000000180A1EBCD                 subss   xmm0, xmm1
+  .text:0000000180A1EBD1                 comiss  xmm0, xmm2
+  .text:0000000180A1EBD4                 jb      loc_180A1EC5A
+  .text:0000000180A1EBDA                 movss   xmm1, dword ptr [rdi+12DCh]
+  .text:0000000180A1EBE2                 movaps  [rsp+48h+var_28], xmm7
+  .text:0000000180A1EBE7                 xorps   xmm7, xmm7
+  .text:0000000180A1EBEA                 comiss  xmm1, xmm7
+  .text:0000000180A1EBED                 jbe     short loc_180A1EC55
+  .text:0000000180A1EBEF                 comiss  xmm6, xmm1
+  .text:0000000180A1EBF2                 jbe     short loc_180A1EC55
+  .text:0000000180A1EBF4                 movsxd  rbx, dword ptr [rdi+12D8h]
+  .text:0000000180A1EBFB                 movaps  xmm0, xmm6
+  .text:0000000180A1EBFE                 subss   xmm0, xmm1
+  .text:0000000180A1EC02                 xor     ecx, ecx
+  .text:0000000180A1EC04                 divss   xmm2, xmm0
+  .text:0000000180A1EC08                 movss   dword ptr [rdi+rbx*8+14h], xmm2
+  .text:0000000180A1EC0E                 call    sub_180B7E190
+  .text:0000000180A1EC13                 test    rax, rax
+  .text:0000000180A1EC16                 jz      short loc_180A1EC24
+  .text:0000000180A1EC18                 mov     rdx, [rax]
+  .text:0000000180A1EC1B                 mov     rcx, rax
+  .text:0000000180A1EC1E                 call    qword ptr [rdx+50h]  ; 50h = INetChannel_GetAvgLatency
+  .text:0000000180A1EC21                 movaps  xmm7, xmm0
+  .text:0000000180A1EC24                 movss   dword ptr [rdi+rbx*8+18h], xmm7
+  .text:0000000180A1EC2A                 inc     dword ptr [rdi+12D8h]
+  .text:0000000180A1EC30                 cmp     dword ptr [rdi+12D8h], 258h
+  .text:0000000180A1EC3A                 jnz     short loc_180A1EC4D
+  .text:0000000180A1EC3C                 mov     dword ptr [rdi+12D8h], 0
+  .text:0000000180A1EC46                 mov     byte ptr [rdi+12D4h], 1
+  .text:0000000180A1EC4D                 movss   dword ptr [rdi+12E0h], xmm6
+  .text:0000000180A1EC55                 movaps  xmm7, [rsp+48h+var_28]
+  .text:0000000180A1EC5A                 movss   dword ptr [rdi+12DCh], xmm6
+  .text:0000000180A1EC62                 mov     rcx, cs:qword_18255E3F8
+  .text:0000000180A1EC69                 movaps  xmm6, [rsp+48h+var_18]
+  .text:0000000180A1EC6E                 test    rcx, rcx
+  .text:0000000180A1EC71                 jz      short loc_180A1ECDA
+  .text:0000000180A1EC73                 mov     rax, [rcx]
+  .text:0000000180A1EC76                 call    qword ptr [rax+128h]
+  .text:0000000180A1EC7C                 test    al, al
+  .text:0000000180A1EC7E                 jz      short loc_180A1ECDA
+  .text:0000000180A1EC80                 mov     [rsp+48h+arg_10], rsi
+  .text:0000000180A1EC85                 call    sub_180C072D0
+  .text:0000000180A1EC8A                 mov     rcx, cs:qword_1825720A8
+  .text:0000000180A1EC91                 mov     rsi, rax
+  .text:0000000180A1EC94                 cmp     dword ptr [rcx+58h], 0
+  .text:0000000180A1EC98                 jz      short loc_180A1ECC8
+  .text:0000000180A1EC9A                 lea     rdx, [rsp+48h+arg_8]
+  .text:0000000180A1EC9F                 lea     rcx, [rax+0D8h]
+  .text:0000000180A1ECA6                 call    sub_180AB5540
+  .text:0000000180A1ECAB                 lea     r8, [rsi+0E4h]
+  .text:0000000180A1ECB2                 mov     rcx, rax
+  .text:0000000180A1ECB5                 lea     rdx, [rsp+48h+arg_0]
+  .text:0000000180A1ECBA                 call    sub_1801BEAC0
+  .text:0000000180A1ECBF                 cmp     byte ptr [rax], 0
+  .text:0000000180A1ECC2                 jl      short loc_180A1ECC8
+  .text:0000000180A1ECC4                 xor     al, al
+  .text:0000000180A1ECC6                 jmp     short loc_180A1ECCF
+  .text:0000000180A1ECC8                 movzx   eax, byte ptr [rsi+0D0h]
+  .text:0000000180A1ECCF                 or      [rdi+12ECh], al
+  .text:0000000180A1ECD5                 mov     rsi, [rsp+48h+arg_10]
+  .text:0000000180A1ECDA                 mov     rbx, [rsp+48h+arg_18]
+  .text:0000000180A1ECDF                 add     rsp, 40h
+  .text:0000000180A1ECE3                 pop     rdi
+  .text:0000000180A1ECE4                 retn
+procedure: |-
+  void __fastcall sub_180A1EB90(__int64 a1)
+  {
+    double v2; // xmm0_8
+    float v3; // xmm1_4
+    float v4; // xmm6_4
+    float v5; // xmm1_4
+    int v6; // xmm7_4
+    __int64 v7; // rbx
+    __int64 v8; // rax
+    double v9; // xmm0_8
+    __int64 v10; // rax
+    __int64 v11; // rsi
+    __int64 v12; // rax
+    char v13; // al
+    char v14; // [rsp+50h] [rbp+8h] BYREF
+    char v15; // [rsp+58h] [rbp+10h] BYREF
+
+    v2 = Plat_FloatTime();
+    v3 = *(float *)(a1 + 4832);
+    v4 = v2;
+    if ( v3 == -1.0 || (float)(v4 - v3) >= 1.0 )
+    {
+      v5 = *(float *)(a1 + 4828);
+      v6 = 0;
+      if ( v5 > 0.0 && v4 > v5 )
+      {
+        v7 = *(int *)(a1 + 4824);
+        *(float *)(a1 + 8 * v7 + 20) = 1.0 / (float)(v4 - v5);
+        v8 = sub_180B7E190(0);
+        if ( v8 )
+        {
+          v9 = (*(double (__fastcall **)(__int64))(*(_QWORD *)v8 + 80LL))(v8); // 80LL = 0x50 = INetChannel_GetAvgLatency
+          v6 = LODWORD(v9);
+        }
+        *(_DWORD *)(a1 + 8 * v7 + 24) = v6;
+        if ( ++*(_DWORD *)(a1 + 4824) == 600 )
+        {
+          *(_DWORD *)(a1 + 4824) = 0;
+          *(_BYTE *)(a1 + 4820) = 1;
+        }
+        *(float *)(a1 + 4832) = v4;
+      }
+    }
+    *(float *)(a1 + 4828) = v4;
+    if ( qword_18255E3F8
+      && (*(unsigned __int8 (__fastcall **)(Concurrency::details::WorkQueue *))(*(_QWORD *)qword_18255E3F8 + 296LL))(qword_18255E3F8) )
+    {
+      v10 = sub_180C072D0();
+      v11 = v10;
+      if ( *(_DWORD *)(qword_1825720A8 + 88)
+        && (v12 = sub_180AB5540(v10 + 216, &v15), *(char *)sub_1801BEAC0(v12, &v14, v11 + 228) >= 0) )
+      {
+        v13 = 0;
+      }
+      else
+      {
+        v13 = *(_BYTE *)(v11 + 208);
+      }
+      *(_BYTE *)(a1 + 4844) |= v13;
+    }
+  }

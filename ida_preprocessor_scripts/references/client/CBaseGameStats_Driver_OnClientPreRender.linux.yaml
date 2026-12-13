@@ -1,0 +1,152 @@
+func_name: CBaseGameStats_Driver_OnClientPreRender
+func_va: '0x16a2e20'
+disasm_code: |-
+  .text:00000000016A2E20                 push    rbp
+  .text:00000000016A2E21                 mov     rbp, rsp
+  .text:00000000016A2E24                 push    r12
+  .text:00000000016A2E26                 push    rbx
+  .text:00000000016A2E27                 mov     rbx, rdi
+  .text:00000000016A2E2A                 sub     rsp, 10h
+  .text:00000000016A2E2E                 call    _Plat_FloatTime
+  .text:00000000016A2E33                 pxor    xmm1, xmm1
+  .text:00000000016A2E37                 cvtsd2ss xmm1, xmm0
+  .text:00000000016A2E3B                 movss   xmm0, dword ptr [rbx+12E0h]
+  .text:00000000016A2E43                 ucomiss xmm0, dword ptr cs:xmmword_AF2990
+  .text:00000000016A2E4A                 jp      short loc_16A2E98
+  .text:00000000016A2E4C                 jnz     short loc_16A2E98
+  .text:00000000016A2E4E                 movss   xmm0, dword ptr [rbx+12DCh]
+  .text:00000000016A2E56                 pxor    xmm2, xmm2
+  .text:00000000016A2E5A                 comiss  xmm0, xmm2
+  .text:00000000016A2E5D                 jbe     short loc_16A2E68
+  .text:00000000016A2E5F                 comiss  xmm1, xmm0
+  .text:00000000016A2E62                 ja      loc_16A2EF0
+  .text:00000000016A2E68                 lea     rax, qword_4908590
+  .text:00000000016A2E6F                 movss   dword ptr [rbx+12DCh], xmm1
+  .text:00000000016A2E77                 mov     rdi, [rax]
+  .text:00000000016A2E7A                 test    rdi, rdi
+  .text:00000000016A2E7D                 jz      short loc_16A2E8C
+  .text:00000000016A2E7F                 mov     rax, [rdi]
+  .text:00000000016A2E82                 call    qword ptr [rax+130h]
+  .text:00000000016A2E88                 test    al, al
+  .text:00000000016A2E8A                 jnz     short loc_16A2EB0
+  .text:00000000016A2E8C                 add     rsp, 10h
+  .text:00000000016A2E90                 pop     rbx
+  .text:00000000016A2E91                 pop     r12
+  .text:00000000016A2E93                 pop     rbp
+  .text:00000000016A2E94                 retn
+  .text:00000000016A2E98                 movaps  xmm2, xmm1
+  .text:00000000016A2E9B                 subss   xmm2, xmm0
+  .text:00000000016A2E9F                 comiss  xmm2, dword ptr cs:xmmword_AF2680
+  .text:00000000016A2EA6                 jnb     short loc_16A2E4E
+  .text:00000000016A2EA8                 jmp     short loc_16A2E68
+  .text:00000000016A2EB0                 call    sub_19B2350
+  .text:00000000016A2EB5                 mov     r12, rax
+  .text:00000000016A2EB8                 lea     rax, unk_4923B10
+  .text:00000000016A2EBF                 mov     rax, [rax+8]
+  .text:00000000016A2EC3                 mov     eax, [rax+58h]
+  .text:00000000016A2EC6                 test    eax, eax
+  .text:00000000016A2EC8                 jnz     loc_16A2F68
+  .text:00000000016A2ECE                 movzx   eax, byte ptr [r12+0D0h]
+  .text:00000000016A2ED7                 or      [rbx+12ECh], al
+  .text:00000000016A2EDD                 add     rsp, 10h
+  .text:00000000016A2EE1                 pop     rbx
+  .text:00000000016A2EE2                 pop     r12
+  .text:00000000016A2EE4                 pop     rbp
+  .text:00000000016A2EE5                 retn
+  .text:00000000016A2EF0                 movaps  xmm2, xmm1
+  .text:00000000016A2EF3                 movsxd  r12, dword ptr [rbx+12D8h]
+  .text:00000000016A2EFA                 xor     edi, edi
+  .text:00000000016A2EFC                 movss   [rbp+var_14], xmm1
+  .text:00000000016A2F01                 subss   xmm2, xmm0
+  .text:00000000016A2F05                 movss   xmm0, dword ptr cs:xmmword_AF2680
+  .text:00000000016A2F0D                 divss   xmm0, xmm2
+  .text:00000000016A2F11                 movss   dword ptr [rbx+r12*8+14h], xmm0
+  .text:00000000016A2F18                 call    sub_18D76E0
+  .text:00000000016A2F1D                 movss   xmm1, [rbp+var_14]
+  .text:00000000016A2F22                 pxor    xmm0, xmm0
+  .text:00000000016A2F26                 test    rax, rax
+  .text:00000000016A2F29                 mov     rdi, rax
+  .text:00000000016A2F2C                 jz      short loc_16A2F39
+  .text:00000000016A2F2E                 mov     rax, [rax]
+  .text:00000000016A2F31                 call    qword ptr [rax+50h]  ; 50h = INetChannel_GetAvgLatency
+  .text:00000000016A2F34                 movss   xmm1, [rbp+var_14]
+  .text:00000000016A2F39                 movss   dword ptr [rbx+r12*8+18h], xmm0
+  .text:00000000016A2F40                 mov     eax, [rbx+12D8h]
+  .text:00000000016A2F46                 lea     edx, [rax+1]
+  .text:00000000016A2F49                 cmp     eax, 257h
+  .text:00000000016A2F4E                 jz      short loc_16A2F98
+  .text:00000000016A2F50                 mov     [rbx+12D8h], edx
+  .text:00000000016A2F56                 movss   dword ptr [rbx+12E0h], xmm1
+  .text:00000000016A2F5E                 jmp     loc_16A2E68
+  .text:00000000016A2F68                 lea     rdi, [r12+0D8h]
+  .text:00000000016A2F70                 call    sub_17D1CC0
+  .text:00000000016A2F75                 comiss  xmm0, dword ptr [r12+0E4h]
+  .text:00000000016A2F7E                 jp      loc_16A2ECE
+  .text:00000000016A2F84                 jz      short loc_16A2F8C
+  .text:00000000016A2F86                 jbe     loc_16A2ECE
+  .text:00000000016A2F8C                 xor     eax, eax
+  .text:00000000016A2F8E                 jmp     loc_16A2ED7
+  .text:00000000016A2F98                 mov     dword ptr [rbx+12D8h], 0
+  .text:00000000016A2FA2                 mov     byte ptr [rbx+12D4h], 1
+  .text:00000000016A2FA9                 jmp     short loc_16A2F56
+procedure: |-
+  __int64 *__fastcall sub_16A2E20(__int64 a1)
+  {
+    float v1; // xmm1_4
+    float v2; // xmm0_4
+    float v3; // xmm0_4
+    __int64 *result; // rax
+    __int64 v5; // r12
+    __int64 v6; // r12
+    __int64 v7; // rax
+    int v8; // eax
+    float v9; // xmm0_4
+
+    v1 = Plat_FloatTime();
+    v2 = *(float *)(a1 + 4832);
+    if ( v2 == -1.0 || (float)(v1 - v2) >= 1.0 )
+    {
+      v3 = *(float *)(a1 + 4828);
+      if ( v3 > 0.0 && v1 > v3 )
+      {
+        v6 = *(int *)(a1 + 4824);
+        *(float *)(a1 + 8 * v6 + 20) = 1.0 / (float)(v1 - v3);
+        v7 = sub_18D76E0(0);
+        if ( v7 )
+          (*(void (__fastcall **)(__int64, double, float))(*(_QWORD *)v7 + 80LL))(v7, 0.0, v1); // 80LL = 0x50 = INetChannel_GetAvgLatency
+        *(_DWORD *)(a1 + 8 * v6 + 24) = 0;
+        v8 = *(_DWORD *)(a1 + 4824);
+        if ( v8 == 599 )
+        {
+          *(_DWORD *)(a1 + 4824) = 0;
+          *(_BYTE *)(a1 + 4820) = 1;
+        }
+        else
+        {
+          *(_DWORD *)(a1 + 4824) = v8 + 1;
+        }
+        *(float *)(a1 + 4832) = v1;
+      }
+    }
+    result = &qword_4908590;
+    *(float *)(a1 + 4828) = v1;
+    if ( qword_4908590 )
+    {
+      result = (__int64 *)(*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_4908590 + 304LL))(qword_4908590);
+      if ( (_BYTE)result )
+      {
+        v5 = sub_19B2350();
+        if ( *(_DWORD *)(qword_4923B18 + 88)
+          && ((v9 = sub_17D1CC0(v5 + 216), v9 == *(float *)(v5 + 228)) || v9 > *(float *)(v5 + 228)) )
+        {
+          result = nullptr;
+        }
+        else
+        {
+          result = (__int64 *)*(unsigned __int8 *)(v5 + 208);
+        }
+        *(_BYTE *)(a1 + 4844) |= (unsigned __int8)result;
+      }
+    }
+    return result;
+  }
