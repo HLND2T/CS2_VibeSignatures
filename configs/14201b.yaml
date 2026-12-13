@@ -1203,6 +1203,16 @@ modules:
           - CNetworkGameServerBase_FillKV3ServerInfo.{platform}.yaml
         expected_input:
           - CNetworkGameServer_vtable.{platform}.yaml
+      - name: find-CNetworkGameClient_CL_FullyConnected
+        expected_output:
+          - CNetworkGameClient_CL_FullyConnected.{platform}.yaml
+      - name: find-CNetworkGameClient_CL_FullyConnected-decompiles
+        expected_output:
+          - INetChannel_GetName.{platform}.yaml
+          - INetChannel_GetTotalData.{platform}.yaml
+          - INetChannel_GetTotalPackets.{platform}.yaml
+        expected_input:
+          - CNetworkGameClient_CL_FullyConnected.{platform}.yaml
       - name: find-CNetworkGameServerBase_CheckTimeouts
         expected_output:
           - CNetworkGameServerBase_CheckTimeouts.{platform}.yaml
@@ -4006,6 +4016,22 @@ modules:
         category: vfunc
         alias:
           - CNetworkGameServerBase::FillKV3ServerInfo
+      - name: CNetworkGameClient_CL_FullyConnected
+        category: func
+        alias:
+          - CNetworkGameClient::CL_FullyConnected
+      - name: INetChannel_GetName
+        category: vfunc
+        alias:
+          - INetChannel::GetName
+      - name: INetChannel_GetTotalData
+        category: vfunc
+        alias:
+          - INetChannel::GetTotalData
+      - name: INetChannel_GetTotalPackets
+        category: vfunc
+        alias:
+          - INetChannel::GetTotalPackets
       - name: CNetworkGameServerBase_CheckTimeouts
         category: func
         alias:
