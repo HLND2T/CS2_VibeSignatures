@@ -1,0 +1,947 @@
+func_name: CNetworkGameClient_CL_FullyConnected
+func_va: '0x18006a460'
+disasm_code: |-
+  .text:000000018006A460                 mov     [rsp-8+arg_10], rbx
+  .text:000000018006A465                 mov     [rsp-8+arg_18], rsi
+  .text:000000018006A46A                 push    rbp
+  .text:000000018006A46B                 push    r12
+  .text:000000018006A46D                 push    r13
+  .text:000000018006A46F                 push    r14
+  .text:000000018006A471                 push    r15
+  .text:000000018006A473                 lea     rbp, [rsp-100h]
+  .text:000000018006A47B                 sub     rsp, 200h
+  .text:000000018006A482                 mov     r13, rcx
+  .text:000000018006A485                 xor     r8d, r8d
+  .text:000000018006A488                 lea     rcx, off_1806B6430
+  .text:000000018006A48F                 mov     edx, 17h
+  .text:000000018006A494                 xor     r15d, r15d
+  .text:000000018006A497                 call    sub_180139010
+  .text:000000018006A49C                 mov     rcx, [r13+0F0h]
+  .text:000000018006A4A3                 mov     rax, [rcx]
+  .text:000000018006A4A6                 call    qword ptr [rax+10h]
+  .text:000000018006A4A9                 mov     esi, r15d
+  .text:000000018006A4AC                 movzx   r14d, r15w
+  .text:000000018006A4B0                 mov     r12, rax
+  .text:000000018006A4B3                 mov     edx, [rax+1Ch]
+  .text:000000018006A4B6                 test    edx, edx
+  .text:000000018006A4B8                 jz      short loc_18006A4DA
+  .text:000000018006A4BA                 sub     edx, 1
+  .text:000000018006A4BD                 jz      short loc_18006A4D0
+  .text:000000018006A4BF                 sub     edx, 1
+  .text:000000018006A4C2                 jz      short loc_18006A4D0
+  .text:000000018006A4C4                 cmp     edx, 2
+  .text:000000018006A4C7                 jnz     short loc_18006A4F2
+  .text:000000018006A4C9                 mov     esi, 7F000001h
+  .text:000000018006A4CE                 jmp     short loc_18006A4F2
+  .text:000000018006A4D0                 mov     esi, [rax+0Ch]
+  .text:000000018006A4D3                 movzx   r14d, word ptr [rax+14h]
+  .text:000000018006A4D8                 jmp     short loc_18006A4F2
+  .text:000000018006A4DA                 mov     rcx, r12
+  .text:000000018006A4DD                 call    cs:?GetIPNetworkByteOrder@netadr_t@@QEBAIXZ; netadr_t::GetIPNetworkByteOrder(void)
+  .text:000000018006A4E3                 mov     rcx, r12
+  .text:000000018006A4E6                 mov     esi, eax
+  .text:000000018006A4E8                 call    cs:?GetPort@netadr_t@@QEBAGXZ; netadr_t::GetPort(void)
+  .text:000000018006A4EE                 movzx   r14d, ax
+  .text:000000018006A4F2                 mov     rcx, [r13+2C3548h]
+  .text:000000018006A4F9                 mov     [rsp+220h+arg_8], rdi
+  .text:000000018006A501                 test    rcx, rcx
+  .text:000000018006A504                 jz      short loc_18006A53F
+  .text:000000018006A506                 mov     rax, [rcx]
+  .text:000000018006A509                 lea     rdx, aQueryport; "QueryPort"
+  .text:000000018006A510                 call    qword ptr [rax+58h]
+  .text:000000018006A513                 mov     edx, eax
+  .text:000000018006A515                 cmp     eax, 0FFFFFFFFh
+  .text:000000018006A518                 jz      short loc_18006A53F
+  .text:000000018006A51A                 mov     rcx, [r13+2C3548h]
+  .text:000000018006A521                 mov     rax, [rcx]
+  .text:000000018006A524                 call    qword ptr [rax+50h]
+  .text:000000018006A527                 mov     ecx, [rax]
+  .text:000000018006A529                 mov     rdi, [rax+8]
+  .text:000000018006A52D                 test    ecx, ecx
+  .text:000000018006A52F                 jle     short loc_18006A53F
+  .text:000000018006A531                 test    rdi, rdi
+  .text:000000018006A534                 jz      short loc_18006A53F
+  .text:000000018006A536                 cmp     ecx, 4
+  .text:000000018006A539                 jnz     short loc_18006A53F
+  .text:000000018006A53B                 mov     edi, [rdi]
+  .text:000000018006A53D                 jmp     short loc_18006A542
+  .text:000000018006A53F                 mov     edi, r15d
+  .text:000000018006A542                 mov     rcx, cs:qword_18072AF70
+  .text:000000018006A549                 mov     rax, [rcx]
+  .text:000000018006A54C                 call    qword ptr [rax+0D8h]
+  .text:000000018006A552                 mov     rbx, rax
+  .text:000000018006A555                 call    cs:Plat_GetGameDirectory
+  .text:000000018006A55B                 mov     r9d, 104h
+  .text:000000018006A561                 lea     r8, [rbp+120h+var_160]
+  .text:000000018006A565                 mov     rcx, rax
+  .text:000000018006A568                 mov     rdx, rbx
+  .text:000000018006A56B                 call    cs:_V_ComposeFileName
+  .text:000000018006A571                 mov     rcx, cs:qword_1806B6458
+  .text:000000018006A578                 test    rcx, rcx
+  .text:000000018006A57B                 jz      short loc_18006A595
+  .text:000000018006A57D                 mov     rax, [rcx]
+  .text:000000018006A580                 lea     rdx, [rbp+120h+var_160]
+  .text:000000018006A584                 movsx   r9d, r14w
+  .text:000000018006A588                 mov     r8d, esi
+  .text:000000018006A58B                 mov     dword ptr [rsp+220h+var_200], edi
+  .text:000000018006A58F                 call    qword ptr [rax+0A8h]
+  .text:000000018006A595                 mov     rcx, cs:qword_18072AFC8
+  .text:000000018006A59C                 test    rcx, rcx
+  .text:000000018006A59F                 jz      short loc_18006A5AE
+  .text:000000018006A5A1                 mov     rax, [rcx]
+  .text:000000018006A5A4                 lea     rdx, aFinishedmaploa; "FinishedMapLoad"
+  .text:000000018006A5AB                 call    qword ptr [rax+60h]
+  .text:000000018006A5AE                 xor     r8d, r8d
+  .text:000000018006A5B1                 lea     rcx, off_1806B6430
+  .text:000000018006A5B8                 mov     edx, 1Ah
+  .text:000000018006A5BD                 call    sub_180139010
+  .text:000000018006A5C2                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A5C8                 mov     edx, 2
+  .text:000000018006A5CD                 call    cs:LoggingSystem_IsChannelEnabled
+  .text:000000018006A5D3                 test    al, al
+  .text:000000018006A5D5                 jz      loc_18006A6A6
+  .text:000000018006A5DB                 mov     rcx, [r13+0F0h]
+  .text:000000018006A5E2                 xor     edx, edx
+  .text:000000018006A5E4                 mov     rax, [rcx]
+  .text:000000018006A5E7                 call    qword ptr [rax+90h]  ; 0x90 = INetChannel_GetTotalPackets
+  .text:000000018006A5ED                 mov     rcx, [r13+0F0h]
+  .text:000000018006A5F4                 mov     r14d, eax
+  .text:000000018006A5F7                 mov     rdx, [rcx]
+  .text:000000018006A5FA                 mov     r8, [rdx+88h]  ; 0x88 = INetChannel_GetTotalData
+  .text:000000018006A601                 xor     edx, edx
+  .text:000000018006A603                 call    r8
+  .text:000000018006A606                 xorps   xmm0, xmm0
+  .text:000000018006A609                 xor     r8d, r8d
+  .text:000000018006A60C                 mov     edx, 3
+  .text:000000018006A611                 cvtsi2ss xmm0, rax
+  .text:000000018006A616                 call    cs:V_PrettifyMem
+  .text:000000018006A61C                 mov     rcx, [r13+0F0h]
+  .text:000000018006A623                 mov     rsi, rax
+  .text:000000018006A626                 mov     rdx, [rcx]
+  .text:000000018006A629                 mov     r8, [rdx+90h]  ; 0x90 = INetChannel_GetTotalPackets
+  .text:000000018006A630                 mov     edx, 1
+  .text:000000018006A635                 call    r8
+  .text:000000018006A638                 mov     rcx, [r13+0F0h]
+  .text:000000018006A63F                 mov     edi, eax
+  .text:000000018006A641                 mov     rdx, [rcx]
+  .text:000000018006A644                 mov     r8, [rdx+88h]  ; 0x88 = INetChannel_GetTotalData
+  .text:000000018006A64B                 mov     edx, 1
+  .text:000000018006A650                 call    r8
+  .text:000000018006A653                 xorps   xmm0, xmm0
+  .text:000000018006A656                 xor     r8d, r8d
+  .text:000000018006A659                 mov     edx, 3
+  .text:000000018006A65E                 cvtsi2ss xmm0, rax
+  .text:000000018006A663                 call    cs:V_PrettifyMem
+  .text:000000018006A669                 mov     rcx, [r13+0F0h]
+  .text:000000018006A670                 mov     rbx, rax
+  .text:000000018006A673                 mov     rdx, [rcx]
+  .text:000000018006A676                 call    qword ptr [rdx]  ; 0x0 = INetChannel_GetName
+  .text:000000018006A678                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A67E                 lea     r8, aClSignonTraffi; "CL:  Signon traffic \"%s\":  incoming %"...
+  .text:000000018006A685                 mov     [rsp+220h+var_1E8], r14d
+  .text:000000018006A68A                 mov     r9, rax
+  .text:000000018006A68D                 mov     [rsp+220h+var_1F0], rsi
+  .text:000000018006A692                 mov     edx, 2
+  .text:000000018006A697                 mov     [rsp+220h+var_1F8], edi
+  .text:000000018006A69B                 mov     [rsp+220h+var_200], rbx
+  .text:000000018006A6A0                 call    cs:LoggingSystem_Log
+  .text:000000018006A6A6                 mov     rcx, [r13+3A0h]
+  .text:000000018006A6AD                 test    rcx, rcx
+  .text:000000018006A6B0                 jz      short loc_18006A6BB
+  .text:000000018006A6B2                 mov     rax, [rcx]
+  .text:000000018006A6B5                 call    qword ptr [rax+0D8h]
+  .text:000000018006A6BB                 mov     eax, cs:dword_1809B4288
+  .text:000000018006A6C1                 test    eax, eax
+  .text:000000018006A6C3                 jnz     short loc_18006A711
+  .text:000000018006A6C5                 lea     rcx, off_1806B1540
+  .text:000000018006A6CC                 call    cs:SteamInternal_ContextInit
+  .text:000000018006A6D2                 mov     rcx, [rax]
+  .text:000000018006A6D5                 test    rcx, rcx
+  .text:000000018006A6D8                 jz      short loc_18006A6E8
+  .text:000000018006A6DA                 mov     rax, [rcx]
+  .text:000000018006A6DD                 call    qword ptr [rax+10h]
+  .text:000000018006A6E0                 mov     cs:dword_1809B4288, eax
+  .text:000000018006A6E6                 jmp     short loc_18006A711
+  .text:000000018006A6E8                 lea     rcx, off_1806B23B8
+  .text:000000018006A6EF                 call    cs:SteamInternal_ContextInit
+  .text:000000018006A6F5                 mov     rcx, [rax]
+  .text:000000018006A6F8                 test    rcx, rcx
+  .text:000000018006A6FB                 jz      short loc_18006A70B
+  .text:000000018006A6FD                 mov     rax, [rcx]
+  .text:000000018006A700                 call    qword ptr [rax+10h]
+  .text:000000018006A703                 mov     cs:dword_1809B4288, eax
+  .text:000000018006A709                 jmp     short loc_18006A711
+  .text:000000018006A70B                 mov     eax, cs:dword_1809B4288
+  .text:000000018006A711                 cmp     cs:byte_1809B428D, r15b
+  .text:000000018006A718                 jnz     short loc_18006A734
+  .text:000000018006A71A                 test    eax, eax
+  .text:000000018006A71C                 jnz     short loc_18006A75D
+  .text:000000018006A71E                 lea     rcx, aSteamUniverseI; "Steam Universe is invalid, possibly ask"...
+  .text:000000018006A725                 mov     cs:byte_1809B428D, 1
+  .text:000000018006A72C                 call    cs:Warning
+  .text:000000018006A732                 jmp     short loc_18006A757
+  .text:000000018006A734                 test    eax, eax
+  .text:000000018006A736                 jz      short loc_18006A75D
+  .text:000000018006A738                 cmp     cs:byte_1809B428C, r15b
+  .text:000000018006A73F                 jnz     short loc_18006A75D
+  .text:000000018006A741                 mov     edx, eax
+  .text:000000018006A743                 mov     cs:byte_1809B428C, 1
+  .text:000000018006A74A                 lea     rcx, aSteamUniverseV; "Steam Universe valid after having been "...
+  .text:000000018006A751                 call    cs:Warning
+  .text:000000018006A757                 mov     eax, cs:dword_1809B4288
+  .text:000000018006A75D                 cmp     eax, 1
+  .text:000000018006A760                 jnz     short loc_18006A76E
+  .text:000000018006A762                 cmp     dword ptr [r12+1Ch], 2
+  .text:000000018006A768                 jnz     loc_18006A919
+  .text:000000018006A76E                 xorps   xmm0, xmm0
+  .text:000000018006A771                 mov     [rsp+220h+var_1D0], r15d
+  .text:000000018006A776                 lea     rcx, ??_7CCLCMsg_Diagnostic_t@@6B@; const CCLCMsg_Diagnostic_t::`vftable'
+  .text:000000018006A77D                 movsd   [rsp+220h+var_1D8], xmm0
+  .text:000000018006A783                 mov     [rsp+220h+var_1E0], rcx
+  .text:000000018006A788                 xor     eax, eax
+  .text:000000018006A78A                 lea     rcx, ??_7CCLCMsg_Diagnostic_t@@6B@_0; const CCLCMsg_Diagnostic_t::`vftable'
+  .text:000000018006A791                 mov     [rsp+220h+var_1CC], 0FFh
+  .text:000000018006A796                 mov     [rsp+220h+var_1B0], rcx
+  .text:000000018006A79B                 xorps   xmm1, xmm1
+  .text:000000018006A79E                 or      eax, 1
+  .text:000000018006A7A1                 mov     [rsp+220h+var_1C8], 0FFFFFFFFFFFFFFFFh
+  .text:000000018006A7AA                 mov     rcx, r15
+  .text:000000018006A7AD                 mov     [rsp+220h+var_1C0], 0BF800000h
+  .text:000000018006A7B5                 and     rcx, 0FFFFFFFFFFFFFFFCh
+  .text:000000018006A7B9                 mov     [rsp+220h+var_1B8], 0FFFFFFFFFFFFFFFFh
+  .text:000000018006A7C2                 mov     [rsp+220h+var_1A8], r15
+  .text:000000018006A7C7                 mov     [rbp+120h+var_19C], r15d
+  .text:000000018006A7CB                 mov     [rbp+120h+var_198], r15
+  .text:000000018006A7CF                 mov     [rbp+120h+var_190], r15
+  .text:000000018006A7D3                 mov     [rbp+120h+var_188], r15
+  .text:000000018006A7D7                 movdqa  [rbp+120h+var_180], xmm0
+  .text:000000018006A7DC                 movdqa  [rbp+120h+var_170], xmm1
+  .text:000000018006A7E1                 mov     [rbp+120h+var_1A0], eax
+  .text:000000018006A7E4                 call    sub_18018BAF0
+  .text:000000018006A7E9                 mov     rcx, rax
+  .text:000000018006A7EC                 mov     qword ptr [rbp+120h+var_180], rax
+  .text:000000018006A7F0                 call    sub_180069E90
+  .text:000000018006A7F5                 mov     rcx, [r13+0F0h]
+  .text:000000018006A7FC                 lea     rdx, [rsp+220h+var_1E0]
+  .text:000000018006A801                 mov     r8b, 1
+  .text:000000018006A804                 mov     rax, [rcx]
+  .text:000000018006A807                 call    qword ptr [rax+138h]
+  .text:000000018006A80D                 lea     rax, ??_7?$CNetMessagePB@$0CF@VCCLCMsg_Diagnostic@@$0A@$00$0A@@@6B@; const CNetMessagePB<37,CCLCMsg_Diagnostic,0,1,0>::`vftable'
+  .text:000000018006A814                 mov     [rsp+220h+var_1E0], rax
+  .text:000000018006A819                 lea     rax, ??_7CCLCMsg_Diagnostic@@6B@; const CCLCMsg_Diagnostic::`vftable'
+  .text:000000018006A820                 mov     [rsp+220h+var_1B0], rax
+  .text:000000018006A825                 movzx   eax, byte ptr [rsp+220h+var_1A8]
+  .text:000000018006A82A                 test    al, 1
+  .text:000000018006A82C                 jz      short loc_18006A845
+  .text:000000018006A82E                 lea     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A833                 call    sub_180142500
+  .text:000000018006A838                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A83D                 mov     rdx, rax
+  .text:000000018006A840                 mov     rax, rcx
+  .text:000000018006A843                 jmp     short loc_18006A851
+  .text:000000018006A845                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A84A                 mov     rdx, rcx
+  .text:000000018006A84D                 and     rdx, 0FFFFFFFFFFFFFFFCh
+  .text:000000018006A851                 test    rdx, rdx
+  .text:000000018006A854                 jnz     loc_18006A8EF
+  .text:000000018006A85A                 cmp     [rbp+120h+var_188], r15
+  .text:000000018006A85E                 jz      short loc_18006A877
+  .text:000000018006A860                 cmp     [rbp+120h+var_198], r15
+  .text:000000018006A864                 jnz     short loc_18006A877
+  .text:000000018006A866                 lea     rcx, [rbp+120h+var_198]
+  .text:000000018006A86A                 call    sub_18026A470
+  .text:000000018006A86F                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A874                 movzx   eax, cl
+  .text:000000018006A877                 mov     r8, qword ptr [rbp+120h+var_180]
+  .text:000000018006A87B                 test    r8, r8
+  .text:000000018006A87E                 jz      short loc_18006A895
+  .text:000000018006A880                 mov     rax, [r8]
+  .text:000000018006A883                 mov     edx, 1
+  .text:000000018006A888                 mov     rcx, r8
+  .text:000000018006A88B                 call    qword ptr [rax]
+  .text:000000018006A88D                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A892                 movzx   eax, cl
+  .text:000000018006A895                 mov     r8, qword ptr [rbp+120h+var_180+8]
+  .text:000000018006A899                 test    r8, r8
+  .text:000000018006A89C                 jz      short loc_18006A8B3
+  .text:000000018006A89E                 mov     rax, [r8]
+  .text:000000018006A8A1                 mov     edx, 1
+  .text:000000018006A8A6                 mov     rcx, r8
+  .text:000000018006A8A9                 call    qword ptr [rax]
+  .text:000000018006A8AB                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A8B0                 movzx   eax, cl
+  .text:000000018006A8B3                 mov     r8, qword ptr [rbp+120h+var_170]
+  .text:000000018006A8B7                 test    r8, r8
+  .text:000000018006A8BA                 jz      short loc_18006A8D1
+  .text:000000018006A8BC                 mov     rax, [r8]
+  .text:000000018006A8BF                 mov     edx, 1
+  .text:000000018006A8C4                 mov     rcx, r8
+  .text:000000018006A8C7                 call    qword ptr [rax]
+  .text:000000018006A8C9                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A8CE                 movzx   eax, cl
+  .text:000000018006A8D1                 mov     r8, qword ptr [rbp+120h+var_170+8]
+  .text:000000018006A8D5                 test    r8, r8
+  .text:000000018006A8D8                 jz      short loc_18006A8EF
+  .text:000000018006A8DA                 mov     rax, [r8]
+  .text:000000018006A8DD                 mov     edx, 1
+  .text:000000018006A8E2                 mov     rcx, r8
+  .text:000000018006A8E5                 call    qword ptr [rax]
+  .text:000000018006A8E7                 mov     rcx, [rsp+220h+var_1A8]
+  .text:000000018006A8EC                 movzx   eax, cl
+  .text:000000018006A8EF                 shr     al, 1
+  .text:000000018006A8F1                 test    al, 1
+  .text:000000018006A8F3                 jz      short loc_18006A919
+  .text:000000018006A8F5                 lea     rbx, [rcx-2]
+  .text:000000018006A8F9                 test    rbx, rbx
+  .text:000000018006A8FC                 jz      short loc_18006A919
+  .text:000000018006A8FE                 mov     rcx, rbx
+  .text:000000018006A901                 call    sub_1802BE7B0
+  .text:000000018006A906                 mov     rax, cs:g_pMemAlloc
+  .text:000000018006A90D                 mov     rdx, rbx
+  .text:000000018006A910                 mov     rcx, [rax]
+  .text:000000018006A913                 mov     rax, [rcx]
+  .text:000000018006A916                 call    qword ptr [rax+18h]
+  .text:000000018006A919                 lea     rcx, aMapLoadComplet; "*** Map Load Complete"
+  .text:000000018006A920                 call    cs:COM_TimestampedLog
+  .text:000000018006A926                 call    cs:CommandLine
+  .text:000000018006A92C                 mov     edx, 0C665734h
+  .text:000000018006A931                 mov     rcx, [rax]
+  .text:000000018006A934                 mov     r8, [rcx+20h]
+  .text:000000018006A938                 mov     rcx, rax
+  .text:000000018006A93B                 call    r8
+  .text:000000018006A93E                 test    al, al
+  .text:000000018006A940                 jz      loc_18006AA27
+  .text:000000018006A946                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A94C                 mov     edx, 2
+  .text:000000018006A951                 call    cs:LoggingSystem_IsChannelEnabled
+  .text:000000018006A957                 test    al, al
+  .text:000000018006A959                 jz      short loc_18006A973
+  .text:000000018006A95B                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A961                 lea     r8, aProfilemapload; "ProfileMapLoad: ======================="...
+  .text:000000018006A968                 mov     edx, 2
+  .text:000000018006A96D                 call    cs:LoggingSystem_Log
+  .text:000000018006A973                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A979                 mov     edx, 2
+  .text:000000018006A97E                 call    cs:LoggingSystem_IsChannelEnabled
+  .text:000000018006A984                 test    al, al
+  .text:000000018006A986                 jz      short loc_18006A9AE
+  .text:000000018006A988                 call    cs:Plat_FloatTime
+  .text:000000018006A98E                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A994                 lea     r8, aProfilemapload_0; "ProfileMapLoad: Map load complete @ %.2"...
+  .text:000000018006A99B                 movaps  xmm3, xmm0
+  .text:000000018006A99E                 movq    r9, xmm0
+  .text:000000018006A9A3                 mov     edx, 2
+  .text:000000018006A9A8                 call    cs:LoggingSystem_Log
+  .text:000000018006A9AE                 mov     rcx, cs:qword_18072B050
+  .text:000000018006A9B5                 mov     rax, [rcx]
+  .text:000000018006A9B8                 call    qword ptr [rax+1E8h]
+  .text:000000018006A9BE                 mov     edx, cs:dword_1809B0BEC
+  .text:000000018006A9C4                 lea     r8, aProfilemapload_1; "ProfileMapLoad: "
+  .text:000000018006A9CB                 mov     rcx, rax
+  .text:000000018006A9CE                 mov     r9, [rax]
+  .text:000000018006A9D1                 call    qword ptr [r9+30h]
+  .text:000000018006A9D5                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A9DB                 mov     edx, 2
+  .text:000000018006A9E0                 call    cs:LoggingSystem_IsChannelEnabled
+  .text:000000018006A9E6                 test    al, al
+  .text:000000018006A9E8                 jz      short loc_18006AA02
+  .text:000000018006A9EA                 mov     ecx, cs:dword_1809B0BEC
+  .text:000000018006A9F0                 lea     r8, aProfilemapload; "ProfileMapLoad: ======================="...
+  .text:000000018006A9F7                 mov     edx, 2
+  .text:000000018006A9FC                 call    cs:LoggingSystem_Log
+  .text:000000018006AA02                 call    cs:CommandLine
+  .text:000000018006AA08                 mov     edx, 0C8C1CBDFh
+  .text:000000018006AA0D                 mov     rcx, [rax]
+  .text:000000018006AA10                 mov     r8, [rcx+20h]
+  .text:000000018006AA14                 mov     rcx, rax
+  .text:000000018006AA17                 call    r8
+  .text:000000018006AA1A                 test    al, al
+  .text:000000018006AA1C                 jnz     short loc_18006AA27
+  .text:000000018006AA1E                 xor     ecx, ecx
+  .text:000000018006AA20                 call    cs:Plat_ExitProcess
+  .text:000000018006AA26                 ; Trap to Debugger
+  .text:000000018006AA26                 int     3; Trap to Debugger
+  .text:000000018006AA27                 call    cs:CommandLine
+  .text:000000018006AA2D                 xor     r8d, r8d
+  .text:000000018006AA30                 mov     edx, 0E2AF6A14h
+  .text:000000018006AA35                 mov     rcx, [rax]
+  .text:000000018006AA38                 mov     r9, [rcx+18h]
+  .text:000000018006AA3C                 mov     rcx, rax
+  .text:000000018006AA3F                 call    r9
+  .text:000000018006AA42                 test    rax, rax
+  .text:000000018006AA45                 jz      loc_18006AD14
+  .text:000000018006AA4B                 mov     rcx, cs:qword_18072B018
+  .text:000000018006AA52                 lea     r8, aA_0; "a"
+  .text:000000018006AA59                 xor     r9d, r9d
+  .text:000000018006AA5C                 movaps  [rsp+220h+var_40], xmm7
+  .text:000000018006AA64                 lea     rdx, aVidmemstatsTxt; "vidmemstats.txt"
+  .text:000000018006AA6B                 mov     rax, [rcx]
+  .text:000000018006AA6E                 call    qword ptr [rax+68h]
+  .text:000000018006AA71                 mov     r10, cs:qword_18072B018
+  .text:000000018006AA78                 mov     r12d, 0FFFFh
+  .text:000000018006AA7E                 movzx   ebx, word ptr [r13+3C8h]
+  .text:000000018006AA86                 mov     r14, rax
+  .text:000000018006AA89                 mov     r9d, 7FFFh
+  .text:000000018006AA8F                 mov     rcx, [r10]
+  .text:000000018006AA92                 mov     rsi, [rcx+1C8h]
+  .text:000000018006AA99                 mov     rcx, r15
+  .text:000000018006AA9C                 mov     [rbp+120h+arg_0], rcx
+  .text:000000018006AAA3                 cmp     bx, r12w
+  .text:000000018006AAA7                 jz      loc_18006AB66
+  .text:000000018006AAAD                 mov     r8, r15
+  .text:000000018006AAB0                 test    [r13+3BAh], r9w
+  .text:000000018006AAB8                 jz      short loc_18006AAC1
+  .text:000000018006AABA                 mov     r8, [r13+3C0h]
+  .text:000000018006AAC1                 movzx   eax, bx
+  .text:000000018006AAC4                 lea     rdx, [rax+rax*2]
+  .text:000000018006AAC8                 movzx   eax, word ptr [r8+rdx*8]
+  .text:000000018006AACD                 cmp     ax, r12w
+  .text:000000018006AAD1                 jz      short loc_18006AAE0
+  .text:000000018006AAD3                 movzx   ebx, ax
+  .text:000000018006AAD6                 jmp     short loc_18006AAA3
+  .text:000000018006AAE0                 mov     rdx, r15
+  .text:000000018006AAE3                 test    [r13+3BAh], r9w
+  .text:000000018006AAEB                 jz      short loc_18006AAF4
+  .text:000000018006AAED                 mov     rdx, [r13+3C0h]
+  .text:000000018006AAF4                 movzx   eax, bx
+  .text:000000018006AAF7                 lea     rcx, [rax+rax*2]
+  .text:000000018006AAFB                 mov     rcx, [rdx+rcx*8+10h]
+  .text:000000018006AB00                 mov     rax, [rcx]
+  .text:000000018006AB03                 call    qword ptr [rax]
+  .text:000000018006AB05                 mov     rdx, rax
+  .text:000000018006AB08                 lea     rcx, [rbp+120h+arg_0]
+  .text:000000018006AB0F                 call    cs:??YCUtlString@@QEAAAEAV0@PEBD@Z; CUtlString::operator+=(char const *)
+  .text:000000018006AB15                 movzx   ecx, word ptr [r13+3CAh]
+  .text:000000018006AB1D                 dec     ecx
+  .text:000000018006AB1F                 movzx   eax, bx
+  .text:000000018006AB22                 cmp     eax, ecx
+  .text:000000018006AB24                 jz      short loc_18006AB3A
+  .text:000000018006AB26                 lea     rdx, asc_1805D6A20; "+"
+  .text:000000018006AB2D                 lea     rcx, [rbp+120h+arg_0]
+  .text:000000018006AB34                 call    cs:??YCUtlString@@QEAAAEAV0@PEBD@Z; CUtlString::operator+=(char const *)
+  .text:000000018006AB3A                 movzx   edx, bx
+  .text:000000018006AB3D                 lea     rcx, [r13+3B8h]
+  .text:000000018006AB44                 call    sub_180090EB0
+  .text:000000018006AB49                 movzx   ebx, ax
+  .text:000000018006AB4C                 mov     r9d, 7FFFh
+  .text:000000018006AB52                 cmp     ax, r12w
+  .text:000000018006AB56                 jnz     short loc_18006AAE0
+  .text:000000018006AB58                 mov     rcx, [rbp+120h+arg_0]
+  .text:000000018006AB5F                 mov     r10, cs:qword_18072B018
+  .text:000000018006AB66                 test    rcx, rcx
+  .text:000000018006AB69                 lea     r9, unk_1805C1E4F
+  .text:000000018006AB70                 lea     r8, aS_5; "%s:\n"
+  .text:000000018006AB77                 mov     rdx, r14
+  .text:000000018006AB7A                 cmovnz  r9, rcx
+  .text:000000018006AB7E                 mov     rcx, r10
+  .text:000000018006AB81                 call    rsi
+  .text:000000018006AB83                 cmp     [rbp+120h+arg_0], r15
+  .text:000000018006AB8A                 jz      short loc_18006AB99
+  .text:000000018006AB8C                 lea     rcx, [rbp+120h+arg_0]
+  .text:000000018006AB93                 call    cs:?FreeMemoryBlock@CUtlString@@AEAAXXZ; CUtlString::FreeMemoryBlock(void)
+  .text:000000018006AB99                 mov     rsi, cs:g_VProfCurrentProfile
+  .text:000000018006ABA0                 xorps   xmm7, xmm7
+  .text:000000018006ABA3                 mov     rcx, rsi
+  .text:000000018006ABA6                 call    cs:?GetNumCounters@CVProfile@@QEBAHXZ; CVProfile::GetNumCounters(void)
+  .text:000000018006ABAC                 test    eax, eax
+  .text:000000018006ABAE                 jle     loc_18006AC9D
+  .text:000000018006ABB4                 movaps  [rsp+220h+var_50], xmm8
+  .text:000000018006ABBD                 movss   xmm8, cs:dword_180620AD0
+  .text:000000018006ABC6                 movaps  [rsp+220h+var_30], xmm6
+  .text:000000018006ABCE                 xchg    ax, ax
+  .text:000000018006ABD0                 mov     edx, r15d
+  .text:000000018006ABD3                 mov     rcx, rsi
+  .text:000000018006ABD6                 call    cs:?GetCounterGroup@CVProfile@@QEBA?AW4CounterGroup_t@@H@Z; CVProfile::GetCounterGroup(int)
+  .text:000000018006ABDC                 cmp     eax, 2
+  .text:000000018006ABDF                 jnz     loc_18006AC77
+  .text:000000018006ABE5                 mov     edx, r15d
+  .text:000000018006ABE8                 mov     rcx, rsi
+  .text:000000018006ABEB                 call    cs:?GetCounterValue@CVProfile@@QEBA_KH@Z; CVProfile::GetCounterValue(int)
+  .text:000000018006ABF1                 mov     rcx, rax
+  .text:000000018006ABF4                 xorps   xmm6, xmm6
+  .text:000000018006ABF7                 test    rax, rax
+  .text:000000018006ABFA                 js      short loc_18006AC03
+  .text:000000018006ABFC                 cvtsi2ss xmm6, rax
+  .text:000000018006AC01                 jmp     short loc_18006AC15
+  .text:000000018006AC03                 shr     rax, 1
+  .text:000000018006AC06                 and     ecx, 1
+  .text:000000018006AC09                 or      rax, rcx
+  .text:000000018006AC0C                 cvtsi2ss xmm6, rax
+  .text:000000018006AC11                 addss   xmm6, xmm6
+  .text:000000018006AC15                 mulss   xmm6, xmm8
+  .text:000000018006AC1A                 mov     edx, r15d
+  .text:000000018006AC1D                 mov     rcx, rsi
+  .text:000000018006AC20                 addss   xmm7, xmm6
+  .text:000000018006AC24                 call    cs:?GetCounterName@CVProfile@@QEBAPEBDH@Z; CVProfile::GetCounterName(int)
+  .text:000000018006AC2A                 mov     rcx, cs:qword_18072B018
+  .text:000000018006AC31                 lea     rdx, aTexgroupGlobal; "TexGroup_Global_"
+  .text:000000018006AC38                 mov     r8d, 10h
+  .text:000000018006AC3E                 mov     rbx, rax
+  .text:000000018006AC41                 cvtps2pd xmm6, xmm6
+  .text:000000018006AC44                 mov     rdi, [rcx]
+  .text:000000018006AC47                 mov     rcx, rax
+  .text:000000018006AC4A                 call    cs:_V_strnicmp_fast
+  .text:000000018006AC50                 mov     rcx, cs:qword_18072B018
+  .text:000000018006AC57                 lea     r9, [rbx+10h]
+  .text:000000018006AC5B                 test    eax, eax
+  .text:000000018006AC5D                 movsd   [rsp+220h+var_200], xmm6
+  .text:000000018006AC63                 lea     r8, aS03fmb; "%s: %0.3fMB\n"
+  .text:000000018006AC6A                 mov     rdx, r14
+  .text:000000018006AC6D                 cmovnz  r9, rbx
+  .text:000000018006AC71                 call    qword ptr [rdi+1C8h]
+  .text:000000018006AC77                 mov     rcx, rsi
+  .text:000000018006AC7A                 inc     r15d
+  .text:000000018006AC7D                 call    cs:?GetNumCounters@CVProfile@@QEBAHXZ; CVProfile::GetNumCounters(void)
+  .text:000000018006AC83                 cmp     r15d, eax
+  .text:000000018006AC86                 jl      loc_18006ABD0
+  .text:000000018006AC8C                 movaps  xmm8, [rsp+220h+var_50]
+  .text:000000018006AC95                 movaps  xmm6, [rsp+220h+var_30]
+  .text:000000018006AC9D                 mov     rcx, cs:qword_18072B018
+  .text:000000018006ACA4                 lea     r8, aVidmemTotal03f; "vidmem total: %0.3fMB\n"
+  .text:000000018006ACAB                 xorps   xmm3, xmm3
+  .text:000000018006ACAE                 mov     rdx, r14
+  .text:000000018006ACB1                 cvtss2sd xmm3, xmm7
+  .text:000000018006ACB5                 mov     rax, [rcx]
+  .text:000000018006ACB8                 movq    r9, xmm3
+  .text:000000018006ACBD                 call    qword ptr [rax+1C8h]
+  .text:000000018006ACC3                 mov     rcx, cs:qword_18072B018
+  .text:000000018006ACCA                 lea     r8, asc_1805CF0D8; "---------------------------------\n"
+  .text:000000018006ACD1                 mov     rdx, r14
+  .text:000000018006ACD4                 mov     rax, [rcx]
+  .text:000000018006ACD7                 call    qword ptr [rax+1C8h]
+  .text:000000018006ACDD                 mov     rcx, cs:qword_18072B018
+  .text:000000018006ACE4                 mov     rdx, r14
+  .text:000000018006ACE7                 mov     rax, [rcx]
+  .text:000000018006ACEA                 call    qword ptr [rax+70h]
+  .text:000000018006ACED                 mov     rcx, cs:qword_18072B2C0
+  .text:000000018006ACF4                 lea     r8, aQuit_0; "quit\n"
+  .text:000000018006ACFB                 xor     r9d, r9d
+  .text:000000018006ACFE                 mov     edx, 5
+  .text:000000018006AD03                 mov     rax, [rcx]
+  .text:000000018006AD06                 call    qword ptr [rax+0C8h]
+  .text:000000018006AD0C                 movaps  xmm7, [rsp+220h+var_40]
+  .text:000000018006AD14                 mov     rcx, cs:off_1806B4EF0
+  .text:000000018006AD1B                 test    rcx, rcx
+  .text:000000018006AD1E                 jz      short loc_18006AD3F
+  .text:000000018006AD20                 mov     rax, [rcx]
+  .text:000000018006AD23                 call    qword ptr [rax+58h]
+  .text:000000018006AD26                 test    al, al
+  .text:000000018006AD28                 jz      short loc_18006AD3F
+  .text:000000018006AD2A                 mov     rcx, cs:off_1806B4EF0
+  .text:000000018006AD31                 mov     edx, 1
+  .text:000000018006AD36                 mov     rax, [rcx]
+  .text:000000018006AD39                 call    qword ptr [rax+140h]
+  .text:000000018006AD3F                 mov     rdi, [rsp+220h+arg_8]
+  .text:000000018006AD47                 lea     r11, [rsp+220h+var_20]
+  .text:000000018006AD4F                 mov     rbx, [r11+40h]
+  .text:000000018006AD53                 mov     rsi, [r11+48h]
+  .text:000000018006AD57                 mov     rsp, r11
+  .text:000000018006AD5A                 pop     r15
+  .text:000000018006AD5C                 pop     r14
+  .text:000000018006AD5E                 pop     r13
+  .text:000000018006AD60                 pop     r12
+  .text:000000018006AD62                 pop     rbp
+  .text:000000018006AD63                 retn
+procedure: |-
+  __int64 __fastcall CNetworkGameClient_CL_FullyConnected(__int64 a1)
+  {
+    unsigned int v2; // r15d
+    __int64 v3; // rax
+    unsigned int IPNetworkByteOrder; // esi
+    signed __int16 Port; // r14
+    netadr_t *v6; // r12
+    int v7; // edx
+    int v8; // edx
+    int v9; // edx
+    __int64 v10; // rcx
+    unsigned int v11; // eax
+    __int64 v12; // rax
+    int *v13; // rdi
+    int v14; // edi
+    __int64 v15; // rbx
+    __int64 GameDirectory; // rax
+    int v17; // r14d
+    __int64 v18; // rcx
+    const char *v19; // rsi
+    int v20; // edi
+    __int64 v21; // rcx
+    const char *v22; // rbx
+    const char *v23; // rax
+    __int64 v24; // rcx
+    int v25; // eax
+    __int64 v26; // rcx
+    __int64 v27; // r8
+    char v28; // al
+    __int64 v29; // rax
+    __int64 v30; // rcx
+    unsigned __int64 v31; // rdx
+    __int64 v32; // rbx
+    __int64 v33; // rax
+    double v34; // xmm0_8
+    __int64 v35; // rax
+    __int64 v36; // rax
+    __int64 v37; // rax
+    __int64 result; // rax
+    __int64 v39; // rax
+    __int64 v40; // r10
+    unsigned __int16 v41; // bx
+    __int64 v42; // r14
+    void (__fastcall *v43)(__int64, __int64, const char *, void *); // rsi
+    void *v44; // rcx
+    __int64 v45; // r8
+    __int64 v46; // rdx
+    __int64 (__fastcall ***v47)(_QWORD); // rcx
+    __int64 v48; // rax
+    void *v49; // r9
+    float v50; // xmm7_4
+    __int64 CounterValue; // rax
+    float v52; // xmm6_4
+    float v53; // xmm6_4
+    const char *CounterName; // rbx
+    __int64 v55; // rdi
+    int v56; // eax
+    const char *v57; // r9
+    _QWORD v58[2]; // [rsp+40h] [rbp-C0h] BYREF
+    int v59; // [rsp+50h] [rbp-B0h]
+    char v60; // [rsp+54h] [rbp-ACh]
+    __int64 v61; // [rsp+58h] [rbp-A8h]
+    int v62; // [rsp+60h] [rbp-A0h]
+    __int64 v63; // [rsp+68h] [rbp-98h]
+    void **v64; // [rsp+70h] [rbp-90h]
+    __int64 v65; // [rsp+78h] [rbp-88h] BYREF
+    int v66; // [rsp+80h] [rbp-80h]
+    int v67; // [rsp+84h] [rbp-7Ch]
+    _QWORD v68[2]; // [rsp+88h] [rbp-78h] BYREF
+    __int64 v69; // [rsp+98h] [rbp-68h]
+    __int128 v70; // [rsp+A0h] [rbp-60h]
+    __int128 v71; // [rsp+B0h] [rbp-50h]
+    _BYTE v72[272]; // [rsp+C0h] [rbp-40h] BYREF
+    void *v73; // [rsp+230h] [rbp+130h] BYREF
+
+    v2 = 0;
+    sub_180139010(&off_1806B6430, 23, 0);
+    v3 = (*(__int64 (__fastcall **)(_QWORD))(**(_QWORD **)(a1 + 240) + 16LL))(*(_QWORD *)(a1 + 240));
+    IPNetworkByteOrder = 0;
+    Port = 0;
+    v6 = (netadr_t *)v3;
+    v7 = *(_DWORD *)(v3 + 28);
+    if ( v7 )
+    {
+      v8 = v7 - 1;
+      if ( v8 && (v9 = v8 - 1) != 0 )
+      {
+        if ( v9 == 2 )
+          IPNetworkByteOrder = 2130706433;
+      }
+      else
+      {
+        IPNetworkByteOrder = *(_DWORD *)(v3 + 12);
+        Port = *(_WORD *)(v3 + 20);
+      }
+    }
+    else
+    {
+      IPNetworkByteOrder = netadr_t::GetIPNetworkByteOrder((netadr_t *)v3);
+      Port = netadr_t::GetPort(v6);
+    }
+    v10 = *(_QWORD *)(a1 + 2897224);
+    if ( v10
+      && (v11 = (*(__int64 (__fastcall **)(__int64, const char *))(*(_QWORD *)v10 + 88LL))(v10, "QueryPort"), v11 != -1)
+      && (v12 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 2897224) + 80LL))(
+                  *(_QWORD *)(a1 + 2897224),
+                  v11),
+          v13 = *(int **)(v12 + 8),
+          *(int *)v12 > 0)
+      && v13
+      && *(_DWORD *)v12 == 4 )
+    {
+      v14 = *v13;
+    }
+    else
+    {
+      v14 = 0;
+    }
+    v15 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_18072AF70 + 216LL))(qword_18072AF70);
+    GameDirectory = Plat_GetGameDirectory();
+    V_ComposeFileName(GameDirectory, v15, v72, 260);
+    if ( qword_1806B6458 )
+      (*(void (__fastcall **)(__int64, _BYTE *, _QWORD, _QWORD, int))(*(_QWORD *)qword_1806B6458 + 168LL))(
+        qword_1806B6458,
+        v72,
+        IPNetworkByteOrder,
+        (unsigned int)Port,
+        v14);
+    if ( qword_18072AFC8 )
+      (*(void (__fastcall **)(__int64, const char *))(*(_QWORD *)qword_18072AFC8 + 96LL))(
+        qword_18072AFC8,
+        "FinishedMapLoad");
+    sub_180139010(&off_1806B6430, 26, 0);
+    if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)dword_1809B0BEC, 2) )
+    {
+      v17 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 240) + 144LL))(*(_QWORD *)(a1 + 240), 0);  // 0x90 = INetChannel_GetTotalPackets
+      (*(void (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 240) + 136LL))(*(_QWORD *)(a1 + 240), 0);  // 0x88 = INetChannel_GetTotalData
+      v19 = (const char *)V_PrettifyMem(v18, 3, 0);
+      v20 = (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 240) + 144LL))(*(_QWORD *)(a1 + 240), 1);  // 0x90 = INetChannel_GetTotalPackets
+      (*(__int64 (__fastcall **)(_QWORD, __int64))(**(_QWORD **)(a1 + 240) + 136LL))(*(_QWORD *)(a1 + 240), 1);  // 0x88 = INetChannel_GetTotalData
+      v22 = (const char *)V_PrettifyMem(v21, 3, 0);
+      v23 = (const char *)(***(__int64 (__fastcall ****)(_QWORD))(a1 + 240))(*(_QWORD *)(a1 + 240));  // 0x0 = INetChannel_GetName
+      LoggingSystem_Log(
+        (unsigned int)dword_1809B0BEC,
+        2,
+        "CL:  Signon traffic \"%s\":  incoming %s [%d netframes], outgoing %s [%d netframes]\n",
+        v23,
+        v22,
+        v20,
+        v19,
+        v17);
+    }
+    v24 = *(_QWORD *)(a1 + 928);
+    if ( v24 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v24 + 216LL))(v24);
+    v25 = dword_1809B4288;
+    if ( !dword_1809B4288 )
+    {
+      v26 = *(_QWORD *)SteamInternal_ContextInit(&off_1806B1540);
+      if ( v26 || (v26 = *(_QWORD *)SteamInternal_ContextInit(&off_1806B23B8)) != 0 )
+      {
+        v25 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)v26 + 16LL))(v26);
+        dword_1809B4288 = v25;
+      }
+      else
+      {
+        v25 = dword_1809B4288;
+      }
+    }
+    if ( byte_1809B428D )
+    {
+      if ( v25 && !byte_1809B428C )
+      {
+        byte_1809B428C = 1;
+        Warning("Steam Universe valid after having been requested when invalid.  Universe is now %d\n", v25);
+        goto LABEL_34;
+      }
+    }
+    else if ( !v25 )
+    {
+      byte_1809B428D = 1;
+      Warning("Steam Universe is invalid, possibly asking before Steam was successfully initialized.\n");
+  LABEL_34:
+      v25 = dword_1809B4288;
+    }
+    if ( v25 != 1 || *((_DWORD *)v6 + 7) == 2 )
+    {
+      v59 = 0;
+      v58[1] = 0;
+      v58[0] = &CCLCMsg_Diagnostic_t::`vftable';
+      v60 = -1;
+      v64 = &CCLCMsg_Diagnostic_t::`vftable';
+      v61 = -1;
+      v62 = -1082130432;
+      v63 = -1;
+      v65 = 0;
+      v67 = 0;
+      v68[0] = 0;
+      v68[1] = 0;
+      v69 = 0;
+      v70 = 0;
+      v71 = 0;
+      v66 = 1;
+      *(_QWORD *)&v70 = sub_18018BAF0(0);
+      sub_180069E90(v70);
+      LOBYTE(v27) = 1;
+      (*(void (__fastcall **)(_QWORD, _QWORD *, __int64))(**(_QWORD **)(a1 + 240) + 312LL))(
+        *(_QWORD *)(a1 + 240),
+        v58,
+        v27);
+      v58[0] = &CNetMessagePB<37,CCLCMsg_Diagnostic,0,1,0>::`vftable';
+      v64 = &CCLCMsg_Diagnostic::`vftable';
+      v28 = v65;
+      if ( (v65 & 1) != 0 )
+      {
+        v29 = sub_180142500(&v65);
+        v30 = v65;
+        v31 = v29;
+        v28 = v65;
+      }
+      else
+      {
+        v30 = v65;
+        v31 = v65 & 0xFFFFFFFFFFFFFFFCuLL;
+      }
+      if ( !v31 )
+      {
+        if ( v69 && !v68[0] )
+        {
+          sub_18026A470(v68);
+          v30 = v65;
+          v28 = v65;
+        }
+        if ( (_QWORD)v70 )
+        {
+          (**(void (__fastcall ***)(_QWORD, __int64))v70)(v70, 1);
+          v30 = v65;
+          v28 = v65;
+        }
+        if ( *((_QWORD *)&v70 + 1) )
+        {
+          (***((void (__fastcall ****)(_QWORD, __int64))&v70 + 1))(*((_QWORD *)&v70 + 1), 1);
+          v30 = v65;
+          v28 = v65;
+        }
+        if ( (_QWORD)v71 )
+        {
+          (**(void (__fastcall ***)(_QWORD, __int64))v71)(v71, 1);
+          v30 = v65;
+          v28 = v65;
+        }
+        if ( *((_QWORD *)&v71 + 1) )
+        {
+          (***((void (__fastcall ****)(_QWORD, __int64))&v71 + 1))(*((_QWORD *)&v71 + 1), 1);
+          v30 = v65;
+          v28 = v65;
+        }
+      }
+      if ( (v28 & 2) != 0 )
+      {
+        v32 = v30 - 2;
+        if ( v30 != 2 )
+        {
+          sub_1802BE7B0(v30 - 2);
+          (*(void (__fastcall **)(_QWORD, __int64))(*g_pMemAlloc + 24LL))(g_pMemAlloc, v32);
+        }
+      }
+    }
+    COM_TimestampedLog("*** Map Load Complete");
+    v33 = CommandLine();
+    if ( (*(unsigned __int8 (__fastcall **)(__int64, __int64))(*(_QWORD *)v33 + 32LL))(v33, 208033588) )
+    {
+      if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)dword_1809B0BEC, 2) )
+        LoggingSystem_Log(
+          (unsigned int)dword_1809B0BEC,
+          2,
+          "ProfileMapLoad: ============================================================\n");
+      if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)dword_1809B0BEC, 2) )
+      {
+        v34 = Plat_FloatTime();
+        LoggingSystem_Log((unsigned int)dword_1809B0BEC, 2, "ProfileMapLoad: Map load complete @ %.2fsec\n", v34);
+      }
+      v35 = (*(__int64 (__fastcall **)(__int64))(*(_QWORD *)qword_18072B050 + 488LL))(qword_18072B050);
+      (*(void (__fastcall **)(__int64, _QWORD, const char *))(*(_QWORD *)v35 + 48LL))(
+        v35,
+        (unsigned int)dword_1809B0BEC,
+        "ProfileMapLoad: ");
+      if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)dword_1809B0BEC, 2) )
+        LoggingSystem_Log(
+          (unsigned int)dword_1809B0BEC,
+          2,
+          "ProfileMapLoad: ============================================================\n");
+      v36 = CommandLine();
+      if ( !(*(unsigned __int8 (__fastcall **)(__int64, __int64))(*(_QWORD *)v36 + 32LL))(v36, 3368143839LL) )
+      {
+        Plat_ExitProcess(0);
+        __debugbreak();
+      }
+    }
+    v37 = CommandLine();
+    result = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v37 + 24LL))(v37, 3803146772LL, 0);
+    if ( result )
+    {
+      v39 = (*(__int64 (__fastcall **)(__int64, const char *, const char *, _QWORD))(*(_QWORD *)qword_18072B018 + 104LL))(
+              qword_18072B018,
+              "vidmemstats.txt",
+              "a",
+              0);
+      v40 = qword_18072B018;
+      v41 = *(_WORD *)(a1 + 968);
+      v42 = v39;
+      v43 = *(void (__fastcall **)(__int64, __int64, const char *, void *))(*(_QWORD *)qword_18072B018 + 456LL);
+      v44 = nullptr;
+      v73 = nullptr;
+      while ( v41 != 0xFFFF )
+      {
+        v45 = 0;
+        if ( (*(_WORD *)(a1 + 954) & 0x7FFF) != 0 )
+          v45 = *(_QWORD *)(a1 + 960);
+        if ( *(_WORD *)(v45 + 24LL * v41) == 0xFFFF )
+        {
+          do
+          {
+            v46 = 0;
+            if ( (*(_WORD *)(a1 + 954) & 0x7FFF) != 0 )
+              v46 = *(_QWORD *)(a1 + 960);
+            v47 = *(__int64 (__fastcall ****)(_QWORD))(v46 + 24LL * v41 + 16);
+            v48 = (**v47)(v47);
+            CUtlString::operator+=(&v73, v48);
+            if ( v41 != *(unsigned __int16 *)(a1 + 970) - 1 )
+              CUtlString::operator+=(&v73, "+");
+            v41 = sub_180090EB0(a1 + 952, v41);
+          }
+          while ( v41 != 0xFFFF );
+          v44 = v73;
+          v40 = qword_18072B018;
+          break;
+        }
+        v41 = *(_WORD *)(v45 + 24LL * v41);
+      }
+      v49 = &unk_1805C1E4F;
+      if ( v44 )
+        v49 = v44;
+      v43(v40, v42, "%s:\n", v49);
+      if ( v73 )
+        CUtlString::FreeMemoryBlock((CUtlString *)&v73);
+      v50 = 0.0;
+      if ( (int)CVProfile::GetNumCounters(g_VProfCurrentProfile) > 0 )
+      {
+        do
+        {
+          if ( (unsigned int)CVProfile::GetCounterGroup(g_VProfCurrentProfile, v2) == 2 )
+          {
+            CounterValue = CVProfile::GetCounterValue(g_VProfCurrentProfile, v2);
+            if ( CounterValue < 0 )
+              v52 = (float)(CounterValue & 1 | (unsigned int)((unsigned __int64)CounterValue >> 1))
+                  + (float)(CounterValue & 1 | (unsigned int)((unsigned __int64)CounterValue >> 1));
+            else
+              v52 = (float)(int)CounterValue;
+            v53 = v52 * 0.00000095367432;
+            v50 = v50 + v53;
+            CounterName = CVProfile::GetCounterName(g_VProfCurrentProfile, v2);
+            v55 = *(_QWORD *)qword_18072B018;
+            v56 = V_strnicmp_fast(CounterName, "TexGroup_Global_", 16);
+            v57 = CounterName + 16;
+            if ( v56 )
+              v57 = CounterName;
+            (*(void (__fastcall **)(__int64, __int64, const char *, const char *, _QWORD))(v55 + 456))(
+              qword_18072B018,
+              v42,
+              "%s: %0.3fMB\n",
+              v57,
+              v53);
+          }
+          ++v2;
+        }
+        while ( (signed int)v2 < CVProfile::GetNumCounters(g_VProfCurrentProfile) );
+      }
+      (*(void (**)(__int64, __int64, const char *, ...))(*(_QWORD *)qword_18072B018 + 456LL))(
+        qword_18072B018,
+        v42,
+        "vidmem total: %0.3fMB\n",
+        v50);
+      (*(void (__fastcall **)(__int64, __int64, const char *))(*(_QWORD *)qword_18072B018 + 456LL))(
+        qword_18072B018,
+        v42,
+        "---------------------------------\n");
+      (*(void (__fastcall **)(__int64, __int64))(*(_QWORD *)qword_18072B018 + 112LL))(qword_18072B018, v42);
+      result = (*(__int64 (__fastcall **)(__int64, __int64, const char *, _QWORD))(*(_QWORD *)qword_18072B2C0 + 200LL))(
+                 qword_18072B2C0,
+                 5,
+                 "quit\n",
+                 0);
+    }
+    if ( off_1806B4EF0 )
+    {
+      result = (*(__int64 (__fastcall **)(__int64 *))(*off_1806B4EF0 + 88))(off_1806B4EF0);
+      if ( (_BYTE)result )
+        return (*(__int64 (__fastcall **)(__int64 *, __int64))(*off_1806B4EF0 + 320))(off_1806B4EF0, 1);
+    }
+    return result;
+  }
