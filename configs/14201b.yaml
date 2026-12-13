@@ -6345,6 +6345,29 @@ modules:
         expected_input:
           - CLoopModeGame_OnClientPreOutputParallelWithServer.{platform}.yaml
           - IGameSystem_vtable.{platform}.yaml
+      - name: find-CBaseGameStats_Driver
+        expected_output:
+          - CBaseGameStats_Driver_vtable.{platform}.yaml
+        expected_input_linux:
+          - IGameSystem_OnClientPreRender.{platform}.yaml
+      - name: find-CBaseGameStats_Driver_OnClientPreRender
+        expected_output:
+          - CBaseGameStats_Driver_OnClientPreRender.{platform}.yaml
+        expected_input:
+          - CBaseGameStats_Driver_vtable.{platform}.yaml
+          - IGameSystem_OnClientPreRender.{platform}.yaml
+      - name: find-CBaseGameStats_Driver_UpdatePerfStats
+        optional_output:
+          - CBaseGameStats_Driver_UpdatePerfStats.{platform}.yaml
+        expected_input:
+          - CBaseGameStats_Driver_OnClientPreRender.{platform}.yaml
+      - name: find-CBaseGameStats_Driver_UpdatePerfStats-decompiles
+        expected_output:
+          - INetChannel_GetAvgLatency.{platform}.yaml
+        expected_input:
+          - CBaseGameStats_Driver_OnClientPreRender.{platform}.yaml
+        optional_input:
+          - CBaseGameStats_Driver_UpdatePerfStats.{platform}.yaml
       - name: find-CSource2Client_vtable
         expected_output:
           - CSource2Client_vtable.{platform}.yaml
@@ -7375,6 +7398,20 @@ modules:
         category: vfunc
         alias:
           - IGameSystem::OnClientPreRenderAlt
+      - name: CBaseGameStats_Driver_vtable
+        category: vtable
+      - name: CBaseGameStats_Driver_OnClientPreRender
+        category: vfunc
+        alias:
+          - CBaseGameStats_Driver::OnClientPreRender
+      - name: CBaseGameStats_Driver_UpdatePerfStats
+        category: func
+        alias:
+          - CBaseGameStats_Driver::UpdatePerfStats
+      - name: INetChannel_GetAvgLatency
+        category: vfunc
+        alias:
+          - INetChannel::GetAvgLatency
       - name: CSource2Client_vtable
         category: vtable
       - name: CSource2Client_CreateMove
