@@ -27,7 +27,45 @@ async def _repair_linux_callback_entry(session, index, debug):
     code = f"""
 import ida_idaapi, ida_name, json
 
-def repair(table, index):
+def resolves_fatal_assert_import(target_ea, assert_name):
+    import ida_bytes, ida_nalt, ida_segment, ida_ua
+
+    plt = ida_segment.getseg(target_ea)
+    if plt is None or ida_segment.get_segm_name(plt) not in (".plt", ".plt.sec", ".plt.got"):
+        return False
+
+    jump_ea = target_ea
+    # This ELF's PLT can load an import index into r11d before the jump.
+    mov_r11d_immediate = bytes.fromhex("41 bb")
+    if ida_bytes.get_bytes(jump_ea, len(mov_r11d_immediate)) == mov_r11d_immediate:
+        mov = ida_ua.insn_t()
+        jump_ea += ida_ua.decode_insn(mov, jump_ea)
+    jump = ida_ua.insn_t()
+    size = ida_ua.decode_insn(jump, jump_ea)
+    rip_relative_jump = bytes.fromhex("ff 25")
+    if (
+        not size
+        or jump_ea + size > plt.end_ea
+        or ida_bytes.get_bytes(jump_ea, len(rip_relative_jump)) != rip_relative_jump
+        or jump.ops[0].type != ida_ua.o_mem
+    ):
+        return False
+
+    got_ea = jump.ops[0].addr
+    got = ida_segment.getseg(got_ea)
+    if got is None or ida_segment.get_segm_name(got) not in (".got", ".got.plt"):
+        return False
+    import_ea = ida_bytes.get_qword(got_ea)
+
+    def keep_searching(ea, name, _ordinal):
+        return not (ea in (got_ea, import_ea) and name and assert_name in name)
+
+    for module_index in range(ida_nalt.get_import_module_qty()):
+        if ida_nalt.enum_import_names(module_index, keep_searching) == 0:
+            return True
+    return False
+
+def repair(table, index, resolves_fatal_assert_import):
     # MCP py_eval executes with separate globals and locals.
     import ida_auto, ida_bytes, ida_funcs, ida_idaapi, idc
 
@@ -52,9 +90,13 @@ def repair(table, index):
         return context + ": preceding instruction at %#x is %r (operand type %s), expected a direct near call" % (
             prev, mnemonic, operand_type
         )
-    target = idc.get_name(idc.get_operand_value(prev, 0))
-    if "Assert_ConditionFailed_Fatal" not in target:
-        return context + ": call at %#x targets %r, expected Assert_ConditionFailed_Fatal" % (prev, target)
+    target_ea = idc.get_operand_value(prev, 0)
+    target = idc.get_name(target_ea)
+    assert_name = "Assert_ConditionFailed_Fatal"
+    if assert_name not in target and not resolves_fatal_assert_import(target_ea, assert_name):
+        return context + ": call at %#x targets %r (%#x), could not verify %s import" % (
+            prev, target, target_ea, assert_name
+        )
     if not ida_funcs.set_func_end(start, entry):
         return context + ": IDA could not shorten the containing function"
     if not ida_funcs.add_func(entry, end):
@@ -69,7 +111,7 @@ def repair(table, index):
     return None
 
 table = ida_name.get_name_ea(ida_idaapi.BADADDR, "_ZTV21CBaseGameStats_Driver")
-result = json.dumps(dict(failure=repair(table, {index})))
+result = json.dumps(dict(failure=repair(table, {index}, resolves_fatal_assert_import)))
 """
     result = await _call_py_eval_json(session, code, debug=debug, error_label="Linux callback repair py_eval")
     if isinstance(result, dict) and "failure" in result:
