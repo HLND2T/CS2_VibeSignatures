@@ -1,0 +1,719 @@
+func_name: CNetworkGameClient_CL_FullyConnected
+func_va: '0x4dec10'
+disasm_code: |-
+  .text:00000000004DEC10                 push    rbp
+  .text:00000000004DEC11                 mov     rbp, rsp
+  .text:00000000004DEC14                 push    r15
+  .text:00000000004DEC16                 push    r14
+  .text:00000000004DEC18                 push    r13
+  .text:00000000004DEC1A                 push    r12
+  .text:00000000004DEC1C                 push    rbx
+  .text:00000000004DEC1D                 mov     rbx, rdi
+  .text:00000000004DEC20                 sub     rsp, 10A8h
+  .text:00000000004DEC27                 call    sub_5DEAD0
+  .text:00000000004DEC2C                 xor     edx, edx
+  .text:00000000004DEC2E                 mov     esi, 17h
+  .text:00000000004DEC33                 mov     rdi, rax
+  .text:00000000004DEC36                 call    sub_5DEFA0
+  .text:00000000004DEC3B                 xor     esi, esi
+  .text:00000000004DEC3D                 mov     rdi, rbx
+  .text:00000000004DEC40                 call    sub_4C2080
+  .text:00000000004DEC45                 mov     rdi, [rax]
+  .text:00000000004DEC48                 mov     r12, rax
+  .text:00000000004DEC4B                 mov     rax, [rdi]
+  .text:00000000004DEC4E                 call    qword ptr [rax+10h]
+  .text:00000000004DEC51                 mov     r13, rax
+  .text:00000000004DEC54                 mov     eax, [rax+1Ch]
+  .text:00000000004DEC57                 cmp     eax, 2
+  .text:00000000004DEC5A                 ja      loc_4DF240
+  .text:00000000004DEC60                 test    eax, eax
+  .text:00000000004DEC62                 jnz     loc_4DF080
+  .text:00000000004DEC68                 ; _QWORD
+  .text:00000000004DEC68                 mov     rdi, r13; _QWORD
+  .text:00000000004DEC6B                 call    __ZNK8netadr_t21GetIPNetworkByteOrderEv; netadr_t::GetIPNetworkByteOrder(void)
+  .text:00000000004DEC70                 ; _QWORD
+  .text:00000000004DEC70                 mov     rdi, r13; _QWORD
+  .text:00000000004DEC73                 mov     [rbp+var_10C4], eax
+  .text:00000000004DEC79                 call    __ZNK8netadr_t7GetPortEv; netadr_t::GetPort(void)
+  .text:00000000004DEC7E                 movsx   r15d, ax
+  .text:00000000004DEC82                 mov     rdi, [rbx+2C3558h]
+  .text:00000000004DEC89                 test    rdi, rdi
+  .text:00000000004DEC8C                 jz      short loc_4DECC1
+  .text:00000000004DEC8E                 mov     rax, [rdi]
+  .text:00000000004DEC91                 lea     rsi, aQueryport; "QueryPort"
+  .text:00000000004DEC98                 call    qword ptr [rax+60h]
+  .text:00000000004DEC9B                 mov     esi, eax
+  .text:00000000004DEC9D                 cmp     eax, 0FFFFFFFFh
+  .text:00000000004DECA0                 jz      short loc_4DECC1
+  .text:00000000004DECA2                 mov     rdi, [rbx+2C3558h]
+  .text:00000000004DECA9                 mov     rax, [rdi]
+  .text:00000000004DECAC                 call    qword ptr [rax+58h]
+  .text:00000000004DECAF                 cmp     dword ptr [rax], 4
+  .text:00000000004DECB2                 mov     rdx, [rax+8]
+  .text:00000000004DECB6                 jnz     short loc_4DECC1
+  .text:00000000004DECB8                 test    rdx, rdx
+  .text:00000000004DECBB                 jnz     loc_4DF260
+  .text:00000000004DECC1                 xor     r8d, r8d
+  .text:00000000004DECC4                 lea     rax, cs:0D1C5D0h
+  .text:00000000004DECCB                 mov     dword ptr [rbp+var_10C0], r8d
+  .text:00000000004DECD2                 lea     r14, [rbp+var_1030]
+  .text:00000000004DECD9                 mov     rdi, [rax]
+  .text:00000000004DECDC                 mov     rax, [rdi]
+  .text:00000000004DECDF                 call    qword ptr [rax+0E0h]
+  .text:00000000004DECE5                 mov     [rbp+var_10B8], rax
+  .text:00000000004DECEC                 call    _Plat_GetGameDirectory
+  .text:00000000004DECF1                 ; _QWORD
+  .text:00000000004DECF1                 mov     rsi, [rbp+var_10B8]; _QWORD
+  .text:00000000004DECF8                 ; _QWORD
+  .text:00000000004DECF8                 mov     ecx, 1000h; _QWORD
+  .text:00000000004DECFD                 ; _QWORD
+  .text:00000000004DECFD                 mov     rdx, r14; _QWORD
+  .text:00000000004DED00                 ; _QWORD
+  .text:00000000004DED00                 mov     rdi, rax; _QWORD
+  .text:00000000004DED03                 call    __V_ComposeFileName
+  .text:00000000004DED08                 call    sub_5DEAD0
+  .text:00000000004DED0D                 mov     r8d, dword ptr [rbp+var_10C0]
+  .text:00000000004DED14                 mov     ecx, r15d
+  .text:00000000004DED17                 mov     rsi, r14
+  .text:00000000004DED1A                 mov     edx, [rbp+var_10C4]
+  .text:00000000004DED20                 mov     rdi, rax
+  .text:00000000004DED23                 call    sub_5DEF60
+  .text:00000000004DED28                 lea     rax, cs:0D1C5B0h
+  .text:00000000004DED2F                 mov     rdi, [rax]
+  .text:00000000004DED32                 test    rdi, rdi
+  .text:00000000004DED35                 jz      short loc_4DED44
+  .text:00000000004DED37                 mov     rax, [rdi]
+  .text:00000000004DED3A                 lea     rsi, aFinishedmaploa; "FinishedMapLoad"
+  .text:00000000004DED41                 call    qword ptr [rax+60h]
+  .text:00000000004DED44                 call    sub_5DEAD0
+  .text:00000000004DED49                 xor     edx, edx
+  .text:00000000004DED4B                 mov     esi, 1Ah
+  .text:00000000004DED50                 mov     rdi, rax
+  .text:00000000004DED53                 call    sub_5DEFA0
+  .text:00000000004DED58                 lea     r14, unk_A8C39C
+  .text:00000000004DED5F                 ; _QWORD
+  .text:00000000004DED5F                 mov     esi, 2; _QWORD
+  .text:00000000004DED64                 ; _QWORD
+  .text:00000000004DED64                 mov     edi, [r14]; _QWORD
+  .text:00000000004DED67                 call    _LoggingSystem_IsChannelEnabled
+  .text:00000000004DED6C                 test    al, al
+  .text:00000000004DED6E                 jz      loc_4DEE31
+  .text:00000000004DED74                 mov     rdi, [r12]
+  .text:00000000004DED78                 xor     esi, esi
+  .text:00000000004DED7A                 mov     rax, [rdi]
+  .text:00000000004DED7D                 call    qword ptr [rax+90h]  ; 0x90 = INetChannel_GetTotalPackets
+  .text:00000000004DED83                 mov     rdi, [r12]
+  .text:00000000004DED87                 xor     esi, esi
+  .text:00000000004DED89                 mov     r15d, eax
+  .text:00000000004DED8C                 mov     rax, [rdi]
+  .text:00000000004DED8F                 call    qword ptr [rax+88h]  ; 0x88 = INetChannel_GetTotalData
+  .text:00000000004DED95                 pxor    xmm0, xmm0
+  .text:00000000004DED99                 ; _QWORD
+  .text:00000000004DED99                 xor     esi, esi; _QWORD
+  .text:00000000004DED9B                 ; _QWORD
+  .text:00000000004DED9B                 mov     edi, 3; _QWORD
+  .text:00000000004DEDA0                 ; float
+  .text:00000000004DEDA0                 cvtsi2ss xmm0, rax; float
+  .text:00000000004DEDA5                 call    _V_PrettifyMem
+  .text:00000000004DEDAA                 mov     rdi, [r12]
+  .text:00000000004DEDAE                 mov     esi, 1
+  .text:00000000004DEDB3                 mov     [rbp+var_10B8], rax
+  .text:00000000004DEDBA                 mov     rax, [rdi]
+  .text:00000000004DEDBD                 call    qword ptr [rax+90h]  ; 0x90 = INetChannel_GetTotalPackets
+  .text:00000000004DEDC3                 mov     rdi, [r12]
+  .text:00000000004DEDC7                 mov     esi, 1
+  .text:00000000004DEDCC                 mov     [rbp+var_10C4], eax
+  .text:00000000004DEDD2                 mov     rax, [rdi]
+  .text:00000000004DEDD5                 call    qword ptr [rax+88h]  ; 0x88 = INetChannel_GetTotalData
+  .text:00000000004DEDDB                 pxor    xmm0, xmm0
+  .text:00000000004DEDDF                 ; _QWORD
+  .text:00000000004DEDDF                 xor     esi, esi; _QWORD
+  .text:00000000004DEDE1                 ; _QWORD
+  .text:00000000004DEDE1                 mov     edi, 3; _QWORD
+  .text:00000000004DEDE6                 ; float
+  .text:00000000004DEDE6                 cvtsi2ss xmm0, rax; float
+  .text:00000000004DEDEB                 call    _V_PrettifyMem
+  .text:00000000004DEDF0                 mov     rdi, [r12]
+  .text:00000000004DEDF4                 mov     [rbp+var_10C0], rax
+  .text:00000000004DEDFB                 mov     rax, [rdi]
+  .text:00000000004DEDFE                 call    qword ptr [rax]  ; 0x0 = INetChannel_GetName
+  .text:00000000004DEE00                 ; _QWORD
+  .text:00000000004DEE00                 mov     edi, [r14]; _QWORD
+  .text:00000000004DEE03                 push    r15
+  .text:00000000004DEE05                 lea     rdx, aClSignonTraffi; "CL:  Signon traffic \"%s\":  incoming %"...
+  .text:00000000004DEE0C                 push    [rbp+var_10B8]
+  .text:00000000004DEE12                 ; _QWORD
+  .text:00000000004DEE12                 mov     rcx, rax; _QWORD
+  .text:00000000004DEE15                 ; _QWORD
+  .text:00000000004DEE15                 mov     esi, 2; _QWORD
+  .text:00000000004DEE1A                 xor     eax, eax
+  .text:00000000004DEE1C                 mov     r9d, [rbp+var_10C4]
+  .text:00000000004DEE23                 mov     r8, [rbp+var_10C0]
+  .text:00000000004DEE2A                 call    _LoggingSystem_Log
+  .text:00000000004DEE2F                 pop     rax
+  .text:00000000004DEE30                 pop     rdx
+  .text:00000000004DEE31                 mov     rdi, rbx
+  .text:00000000004DEE34                 call    sub_4B0DE0
+  .text:00000000004DEE39                 mov     rdi, rax
+  .text:00000000004DEE3C                 test    rax, rax
+  .text:00000000004DEE3F                 jz      short loc_4DEE4A
+  .text:00000000004DEE41                 mov     rax, [rax]
+  .text:00000000004DEE44                 call    qword ptr [rax+0D8h]
+  .text:00000000004DEE4A                 call    GetSteamUniverse
+  .text:00000000004DEE4F                 cmp     eax, 1
+  .text:00000000004DEE52                 jnz     loc_4DF140
+  .text:00000000004DEE58                 cmp     dword ptr [r13+1Ch], 2
+  .text:00000000004DEE5D                 jz      loc_4DF140
+  .text:00000000004DEE63                 lea     rdi, aMapLoadComplet; "*** Map Load Complete"
+  .text:00000000004DEE6A                 xor     eax, eax
+  .text:00000000004DEE6C                 call    _COM_TimestampedLog
+  .text:00000000004DEE71                 call    _CommandLine
+  .text:00000000004DEE76                 mov     esi, 0C665734h
+  .text:00000000004DEE7B                 mov     rdi, rax
+  .text:00000000004DEE7E                 mov     rax, [rax]
+  .text:00000000004DEE81                 call    qword ptr [rax+20h]
+  .text:00000000004DEE84                 test    al, al
+  .text:00000000004DEE86                 jz      loc_4DEF0C
+  .text:00000000004DEE8C                 ; _QWORD
+  .text:00000000004DEE8C                 mov     edi, [r14]; _QWORD
+  .text:00000000004DEE8F                 ; _QWORD
+  .text:00000000004DEE8F                 mov     esi, 2; _QWORD
+  .text:00000000004DEE94                 call    _LoggingSystem_IsChannelEnabled
+  .text:00000000004DEE99                 test    al, al
+  .text:00000000004DEE9B                 jnz     loc_4DF2E8
+  .text:00000000004DEEA1                 ; _QWORD
+  .text:00000000004DEEA1                 mov     edi, [r14]; _QWORD
+  .text:00000000004DEEA4                 ; _QWORD
+  .text:00000000004DEEA4                 mov     esi, 2; _QWORD
+  .text:00000000004DEEA9                 call    _LoggingSystem_IsChannelEnabled
+  .text:00000000004DEEAE                 test    al, al
+  .text:00000000004DEEB0                 jnz     loc_4DF2C0
+  .text:00000000004DEEB6                 lea     rax, cs:0D1C578h
+  .text:00000000004DEEBD                 mov     rdi, [rax]
+  .text:00000000004DEEC0                 mov     rax, [rdi]
+  .text:00000000004DEEC3                 call    qword ptr [rax+1E8h]
+  .text:00000000004DEEC9                 mov     esi, [r14]
+  .text:00000000004DEECC                 lea     rdx, aProfilemapload; "ProfileMapLoad: "
+  .text:00000000004DEED3                 mov     rdi, rax
+  .text:00000000004DEED6                 mov     rax, [rax]
+  .text:00000000004DEED9                 call    qword ptr [rax+30h]
+  .text:00000000004DEEDC                 ; _QWORD
+  .text:00000000004DEEDC                 mov     edi, [r14]; _QWORD
+  .text:00000000004DEEDF                 ; _QWORD
+  .text:00000000004DEEDF                 mov     esi, 2; _QWORD
+  .text:00000000004DEEE4                 call    _LoggingSystem_IsChannelEnabled
+  .text:00000000004DEEE9                 test    al, al
+  .text:00000000004DEEEB                 jnz     loc_4DF2A0
+  .text:00000000004DEEF1                 call    _CommandLine
+  .text:00000000004DEEF6                 mov     esi, 0C8C1CBDFh
+  .text:00000000004DEEFB                 mov     rdi, rax
+  .text:00000000004DEEFE                 mov     rax, [rax]
+  .text:00000000004DEF01                 call    qword ptr [rax+20h]
+  .text:00000000004DEF04                 test    al, al
+  .text:00000000004DEF06                 jz      loc_4DF30B
+  .text:00000000004DEF0C                 call    _CommandLine
+  .text:00000000004DEF11                 xor     edx, edx
+  .text:00000000004DEF13                 mov     esi, 0E2AF6A14h
+  .text:00000000004DEF18                 mov     rdi, rax
+  .text:00000000004DEF1B                 mov     rax, [rax]
+  .text:00000000004DEF1E                 call    qword ptr [rax+18h]
+  .text:00000000004DEF21                 test    rax, rax
+  .text:00000000004DEF24                 jz      loc_4DF104
+  .text:00000000004DEF2A                 lea     r14, cs:0D1C550h
+  .text:00000000004DEF31                 lea     rdx, aA; "a"
+  .text:00000000004DEF38                 xor     ecx, ecx
+  .text:00000000004DEF3A                 lea     rsi, aVidmemstatsTxt; "vidmemstats.txt"
+  .text:00000000004DEF41                 mov     rdi, [r14]
+  .text:00000000004DEF44                 mov     rax, [rdi]
+  .text:00000000004DEF47                 call    qword ptr [rax+68h]
+  .text:00000000004DEF4A                 mov     r15, [r14]
+  .text:00000000004DEF4D                 mov     rsi, rbx
+  .text:00000000004DEF50                 mov     r13, rax
+  .text:00000000004DEF53                 mov     rax, [r15]
+  .text:00000000004DEF56                 mov     r12, [rax+1C0h]
+  .text:00000000004DEF5D                 lea     rax, [rbp+var_10B0]
+  .text:00000000004DEF64                 mov     rdi, rax
+  .text:00000000004DEF67                 mov     rbx, rax
+  .text:00000000004DEF6A                 call    sub_4C6040
+  .text:00000000004DEF6F                 mov     rcx, [rbp+var_10B0]
+  .text:00000000004DEF76                 mov     rsi, r13
+  .text:00000000004DEF79                 mov     rdi, r15
+  .text:00000000004DEF7C                 lea     rax, src
+  .text:00000000004DEF83                 lea     rdx, aS_18; "%s:\n"
+  .text:00000000004DEF8A                 test    rcx, rcx
+  .text:00000000004DEF8D                 cmovz   rcx, rax
+  .text:00000000004DEF91                 xor     eax, eax
+  .text:00000000004DEF93                 call    r12
+  .text:00000000004DEF96                 cmp     [rbp+var_10B0], 0
+  .text:00000000004DEF9E                 jz      short loc_4DEFA8
+  .text:00000000004DEFA0                 ; this
+  .text:00000000004DEFA0                 mov     rdi, rbx; this
+  .text:00000000004DEFA3                 call    __ZN10CUtlString15FreeMemoryBlockEv; CUtlString::FreeMemoryBlock(void)
+  .text:00000000004DEFA8                 mov     r12, cs:g_VProfCurrentProfile_ptr
+  .text:00000000004DEFAF                 xor     ebx, ebx
+  .text:00000000004DEFB1                 mov     dword ptr [rbp+var_10B8], 0
+  .text:00000000004DEFBB                 jmp     short loc_4DEFC3
+  .text:00000000004DEFC0                 add     ebx, 1
+  .text:00000000004DEFC3                 ; _QWORD
+  .text:00000000004DEFC3                 mov     rdi, r12; _QWORD
+  .text:00000000004DEFC6                 call    __ZNK9CVProfile14GetNumCountersEv; CVProfile::GetNumCounters(void)
+  .text:00000000004DEFCB                 cmp     eax, ebx
+  .text:00000000004DEFCD                 jle     loc_4DF098
+  .text:00000000004DEFD3                 ; _QWORD
+  .text:00000000004DEFD3                 mov     esi, ebx; _QWORD
+  .text:00000000004DEFD5                 ; _QWORD
+  .text:00000000004DEFD5                 mov     rdi, r12; _QWORD
+  .text:00000000004DEFD8                 call    __ZNK9CVProfile15GetCounterGroupEi; CVProfile::GetCounterGroup(int)
+  .text:00000000004DEFDD                 cmp     eax, 2
+  .text:00000000004DEFE0                 jnz     short loc_4DEFC0
+  .text:00000000004DEFE2                 ; _QWORD
+  .text:00000000004DEFE2                 mov     esi, ebx; _QWORD
+  .text:00000000004DEFE4                 ; _QWORD
+  .text:00000000004DEFE4                 mov     rdi, r12; _QWORD
+  .text:00000000004DEFE7                 call    __ZNK9CVProfile15GetCounterValueEi; CVProfile::GetCounterValue(int)
+  .text:00000000004DEFEC                 test    rax, rax
+  .text:00000000004DEFEF                 js      loc_4DF218
+  .text:00000000004DEFF5                 pxor    xmm0, xmm0
+  .text:00000000004DEFF9                 cvtsi2ss xmm0, rax
+  .text:00000000004DEFFE                 mulss   xmm0, cs:dword_271080
+  .text:00000000004DF006                 ; _QWORD
+  .text:00000000004DF006                 mov     esi, ebx; _QWORD
+  .text:00000000004DF008                 ; _QWORD
+  .text:00000000004DF008                 mov     rdi, r12; _QWORD
+  .text:00000000004DF00B                 movss   xmm1, dword ptr [rbp+var_10B8]
+  .text:00000000004DF013                 addss   xmm1, xmm0
+  .text:00000000004DF017                 movss   dword ptr [rbp+var_10C0], xmm0
+  .text:00000000004DF01F                 movss   dword ptr [rbp+var_10B8], xmm1
+  .text:00000000004DF027                 call    __ZNK9CVProfile14GetCounterNameEi; CVProfile::GetCounterName(int)
+  .text:00000000004DF02C                 ; _QWORD
+  .text:00000000004DF02C                 mov     edx, 10h; _QWORD
+  .text:00000000004DF031                 lea     rsi, aTexgroupGlobal_0; "TexGroup_Global_"
+  .text:00000000004DF038                 ; _QWORD
+  .text:00000000004DF038                 mov     rdi, rax; _QWORD
+  .text:00000000004DF03B                 mov     r15, rax
+  .text:00000000004DF03E                 call    __V_strnicmp_fast
+  .text:00000000004DF043                 mov     rdi, [r14]
+  .text:00000000004DF046                 mov     rsi, r13
+  .text:00000000004DF049                 mov     edx, eax
+  .text:00000000004DF04B                 movss   xmm0, dword ptr [rbp+var_10C0]
+  .text:00000000004DF053                 lea     rax, [r15+10h]
+  .text:00000000004DF057                 test    edx, edx
+  .text:00000000004DF059                 cmovz   r15, rax
+  .text:00000000004DF05D                 cvtss2sd xmm0, xmm0
+  .text:00000000004DF061                 mov     eax, 1
+  .text:00000000004DF066                 mov     r8, [rdi]
+  .text:00000000004DF069                 lea     rdx, aS03fmb; "%s: %0.3fMB\n"
+  .text:00000000004DF070                 mov     rcx, r15
+  .text:00000000004DF073                 call    qword ptr [r8+1C0h]
+  .text:00000000004DF07A                 jmp     loc_4DEFC0
+  .text:00000000004DF080                 mov     eax, [r13+0Ch]
+  .text:00000000004DF084                 movsx   r15d, word ptr [r13+14h]
+  .text:00000000004DF089                 mov     [rbp+var_10C4], eax
+  .text:00000000004DF08F                 jmp     loc_4DEC82
+  .text:00000000004DF098                 mov     rdi, [r14]
+  .text:00000000004DF09B                 lea     rdx, aVidmemTotal03f; "vidmem total: %0.3fMB\n"
+  .text:00000000004DF0A2                 mov     rsi, r13
+  .text:00000000004DF0A5                 mov     eax, 1
+  .text:00000000004DF0AA                 pxor    xmm0, xmm0
+  .text:00000000004DF0AE                 cvtss2sd xmm0, dword ptr [rbp+var_10B8]
+  .text:00000000004DF0B6                 mov     rcx, [rdi]
+  .text:00000000004DF0B9                 call    qword ptr [rcx+1C0h]
+  .text:00000000004DF0BF                 mov     rdi, [r14]
+  .text:00000000004DF0C2                 mov     rsi, r13
+  .text:00000000004DF0C5                 xor     eax, eax
+  .text:00000000004DF0C7                 lea     rdx, asc_29CE50; "---------------------------------\n"
+  .text:00000000004DF0CE                 mov     rcx, [rdi]
+  .text:00000000004DF0D1                 call    qword ptr [rcx+1C0h]
+  .text:00000000004DF0D7                 mov     rdi, [r14]
+  .text:00000000004DF0DA                 mov     rsi, r13
+  .text:00000000004DF0DD                 mov     rax, [rdi]
+  .text:00000000004DF0E0                 call    qword ptr [rax+70h]
+  .text:00000000004DF0E3                 lea     rax, cs:0D1C2B8h
+  .text:00000000004DF0EA                 xor     ecx, ecx
+  .text:00000000004DF0EC                 mov     esi, 5
+  .text:00000000004DF0F1                 lea     rdx, aQuit_0; "quit\n"
+  .text:00000000004DF0F8                 mov     rdi, [rax]
+  .text:00000000004DF0FB                 mov     rax, [rdi]
+  .text:00000000004DF0FE                 call    qword ptr [rax+0D0h]
+  .text:00000000004DF104                 lea     rbx, unk_AD6E30
+  .text:00000000004DF10B                 mov     rdi, [rbx]
+  .text:00000000004DF10E                 test    rdi, rdi
+  .text:00000000004DF111                 jz      short loc_4DF12E
+  .text:00000000004DF113                 mov     rax, [rdi]
+  .text:00000000004DF116                 call    qword ptr [rax+60h]
+  .text:00000000004DF119                 test    al, al
+  .text:00000000004DF11B                 jz      short loc_4DF12E
+  .text:00000000004DF11D                 mov     rdi, [rbx]
+  .text:00000000004DF120                 mov     esi, 1
+  .text:00000000004DF125                 mov     rax, [rdi]
+  .text:00000000004DF128                 call    qword ptr [rax+148h]
+  .text:00000000004DF12E                 lea     rsp, [rbp-28h]
+  .text:00000000004DF132                 pop     rbx
+  .text:00000000004DF133                 pop     r12
+  .text:00000000004DF135                 pop     r13
+  .text:00000000004DF137                 pop     r14
+  .text:00000000004DF139                 pop     r15
+  .text:00000000004DF13B                 pop     rbp
+  .text:00000000004DF13C                 retn
+  .text:00000000004DF140                 lea     r13, [rbp+var_1080]
+  .text:00000000004DF147                 xor     edx, edx
+  .text:00000000004DF149                 xor     esi, esi
+  .text:00000000004DF14B                 mov     [rbp+var_109C], 0FFh
+  .text:00000000004DF152                 lea     rax, unk_A47210
+  .text:00000000004DF159                 mov     rdi, r13
+  .text:00000000004DF15C                 mov     [rbp+var_10A8], 0
+  .text:00000000004DF167                 mov     [rbp+var_10B0], rax
+  .text:00000000004DF16E                 mov     [rbp+var_10A0], 0
+  .text:00000000004DF178                 mov     [rbp+var_1098], 0FFFFFFFFFFFFFFFFh
+  .text:00000000004DF183                 mov     [rbp+var_1090], 0BF800000h
+  .text:00000000004DF18D                 mov     [rbp+var_1088], 0FFFFFFFFFFFFFFFFh
+  .text:00000000004DF198                 call    sub_318E20
+  .text:00000000004DF19D                 mov     rdi, [rbp+var_1050]
+  .text:00000000004DF1A4                 lea     rax, off_A570F8
+  .text:00000000004DF1AB                 or      [rbp+var_1070], 1
+  .text:00000000004DF1B2                 mov     [rbp+var_10B0], rax
+  .text:00000000004DF1B9                 add     rax, 48h ; 'H'
+  .text:00000000004DF1BD                 mov     [rbp+var_1080], rax
+  .text:00000000004DF1C4                 test    rdi, rdi
+  .text:00000000004DF1C7                 jz      loc_4DF270
+  .text:00000000004DF1CD                 call    sub_4DE340
+  .text:00000000004DF1D2                 mov     rdi, [r12]
+  .text:00000000004DF1D6                 mov     edx, 1
+  .text:00000000004DF1DB                 lea     rsi, [rbp+var_10B0]
+  .text:00000000004DF1E2                 mov     rax, [rdi]
+  .text:00000000004DF1E5                 call    qword ptr [rax+140h]
+  .text:00000000004DF1EB                 lea     rax, off_A4FE00
+  .text:00000000004DF1F2                 mov     rdi, r13
+  .text:00000000004DF1F5                 mov     [rbp+var_10B0], rax
+  .text:00000000004DF1FC                 add     rax, 48h ; 'H'
+  .text:00000000004DF200                 mov     [rbp+var_1080], rax
+  .text:00000000004DF207                 call    sub_32E890
+  .text:00000000004DF20C                 jmp     loc_4DEE63
+  .text:00000000004DF218                 mov     rdx, rax
+  .text:00000000004DF21B                 and     eax, 1
+  .text:00000000004DF21E                 pxor    xmm0, xmm0
+  .text:00000000004DF222                 shr     rdx, 1
+  .text:00000000004DF225                 or      rdx, rax
+  .text:00000000004DF228                 cvtsi2ss xmm0, rdx
+  .text:00000000004DF22D                 addss   xmm0, xmm0
+  .text:00000000004DF231                 jmp     loc_4DEFFE
+  .text:00000000004DF240                 xor     r15d, r15d
+  .text:00000000004DF243                 mov     r14d, 7F000001h
+  .text:00000000004DF249                 cmp     eax, 4
+  .text:00000000004DF24C                 cmovnz  r14d, r15d
+  .text:00000000004DF250                 mov     [rbp+var_10C4], r14d
+  .text:00000000004DF257                 jmp     loc_4DEC82
+  .text:00000000004DF260                 mov     r8d, [rdx]
+  .text:00000000004DF263                 jmp     loc_4DECC4
+  .text:00000000004DF270                 mov     rax, [rbp+var_1078]
+  .text:00000000004DF277                 mov     rdi, rax
+  .text:00000000004DF27A                 and     rdi, 0FFFFFFFFFFFFFFFCh
+  .text:00000000004DF27E                 test    al, 1
+  .text:00000000004DF280                 jnz     loc_4DF303
+  .text:00000000004DF286                 call    sub_344D60
+  .text:00000000004DF28B                 mov     rdi, rax
+  .text:00000000004DF28E                 mov     [rbp+var_1050], rax
+  .text:00000000004DF295                 jmp     loc_4DF1CD
+  .text:00000000004DF2A0                 ; _QWORD
+  .text:00000000004DF2A0                 mov     edi, [r14]; _QWORD
+  .text:00000000004DF2A3                 lea     rdx, aProfilemapload_0; "ProfileMapLoad: ======================="...
+  .text:00000000004DF2AA                 ; _QWORD
+  .text:00000000004DF2AA                 mov     esi, 2; _QWORD
+  .text:00000000004DF2AF                 xor     eax, eax
+  .text:00000000004DF2B1                 call    _LoggingSystem_Log
+  .text:00000000004DF2B6                 jmp     loc_4DEEF1
+  .text:00000000004DF2C0                 call    _Plat_FloatTime
+  .text:00000000004DF2C5                 ; _QWORD
+  .text:00000000004DF2C5                 mov     edi, [r14]; _QWORD
+  .text:00000000004DF2C8                 ; _QWORD
+  .text:00000000004DF2C8                 mov     esi, 2; _QWORD
+  .text:00000000004DF2CD                 mov     eax, 1
+  .text:00000000004DF2D2                 lea     rdx, aProfilemapload_1; "ProfileMapLoad: Map load complete @ %.2"...
+  .text:00000000004DF2D9                 call    _LoggingSystem_Log
+  .text:00000000004DF2DE                 jmp     loc_4DEEB6
+  .text:00000000004DF2E8                 ; _QWORD
+  .text:00000000004DF2E8                 mov     edi, [r14]; _QWORD
+  .text:00000000004DF2EB                 lea     rdx, aProfilemapload_0; "ProfileMapLoad: ======================="...
+  .text:00000000004DF2F2                 ; _QWORD
+  .text:00000000004DF2F2                 mov     esi, 2; _QWORD
+  .text:00000000004DF2F7                 xor     eax, eax
+  .text:00000000004DF2F9                 call    _LoggingSystem_Log
+  .text:00000000004DF2FE                 jmp     loc_4DEEA1
+  .text:00000000004DF303                 mov     rdi, [rdi]
+  .text:00000000004DF306                 jmp     loc_4DF286
+  .text:00000000004DF30B                 ; _QWORD
+  .text:00000000004DF30B                 xor     edi, edi; _QWORD
+  .text:00000000004DF30D                 call    _Plat_ExitProcess
+procedure: |-
+  __int64 __fastcall CNetworkGameClient_CL_FullyConnected(__int64 a1, __int64 a2, __int64 a3)
+  {
+    __int64 v4; // rax
+    __int64 v5; // rsi
+    _QWORD *v6; // r12
+    unsigned int *v7; // rdx
+    __int64 v8; // r13
+    unsigned int v9; // eax
+    unsigned int Port; // r15d
+    __int64 v11; // rdi
+    unsigned int v12; // eax
+    __int64 v13; // rax
+    unsigned int v14; // r8d
+    __int64 GameDirectory; // rdi
+    __int64 v16; // rdx
+    __int64 v17; // rax
+    const char *v18; // rsi
+    __int64 v19; // rdx
+    _QWORD *v20; // rdi
+    __int64 v21; // rax
+    _QWORD *v22; // rsi
+    __int64 v23; // rdx
+    __int64 v24; // r15
+    int v25; // eax
+    float v26; // xmm0_4
+    __int64 v27; // rax
+    __int64 v28; // rax
+    __int64 v29; // rax
+    __int64 v30; // rcx
+    __int64 v31; // rax
+    __int64 v32; // rcx
+    __int64 v33; // rax
+    __int64 v34; // rax
+    __int64 result; // rax
+    __int64 v36; // rax
+    _QWORD *v37; // r15
+    __int64 v38; // r13
+    void (__fastcall *v39)(_QWORD *, __int64, const char *, const bool *); // r12
+    const bool *v40; // rcx
+    unsigned int v41; // ebx
+    __int64 CounterValue; // rax
+    float v43; // xmm0_4
+    float v44; // xmm0_4
+    const char *CounterName; // r15
+    int v46; // r14d
+    _QWORD *v47; // rdi
+    __int64 v48; // rcx
+    unsigned int IPNetworkByteOrder; // [rsp+Ch] [rbp-10C4h]
+    unsigned int v50; // [rsp+10h] [rbp-10C0h]
+    __int64 v51; // [rsp+18h] [rbp-10B8h]
+    float v52; // [rsp+18h] [rbp-10B8h]
+    _QWORD v53[2]; // [rsp+20h] [rbp-10B0h] BYREF
+    int v54; // [rsp+30h] [rbp-10A0h]
+    char v55; // [rsp+34h] [rbp-109Ch]
+    __int64 v56; // [rsp+38h] [rbp-1098h]
+    int v57; // [rsp+40h] [rbp-1090h]
+    __int64 v58; // [rsp+48h] [rbp-1088h]
+    __int64 (__fastcall **v59)(); // [rsp+50h] [rbp-1080h] BYREF
+    __int64 v60; // [rsp+58h] [rbp-1078h]
+    int v61; // [rsp+60h] [rbp-1070h]
+    __int64 v62; // [rsp+80h] [rbp-1050h]
+    _QWORD v63[518]; // [rsp+A0h] [rbp-1030h] BYREF
+
+    v4 = sub_5DEAD0(a1, a2, a3);
+    sub_5DEFA0(v4, 23, 0);
+    v5 = 0;
+    v6 = (_QWORD *)sub_4C2080(a1, 0);
+    v8 = (*(__int64 (__fastcall **)(_QWORD))(*(_QWORD *)*v6 + 16LL))(*v6);
+    v9 = *(_DWORD *)(v8 + 28);
+    if ( v9 > 2 )
+    {
+      Port = 0;
+      v46 = 2130706433;
+      if ( v9 != 4 )
+        v46 = 0;
+      IPNetworkByteOrder = v46;
+    }
+    else if ( v9 )
+    {
+      Port = *(__int16 *)(v8 + 20);
+      IPNetworkByteOrder = *(_DWORD *)(v8 + 12);
+    }
+    else
+    {
+      IPNetworkByteOrder = netadr_t::GetIPNetworkByteOrder(v8);
+      Port = (__int16)netadr_t::GetPort(v8);
+    }
+    v11 = *(_QWORD *)(a1 + 2897240);
+    if ( v11
+      && (v12 = (*(__int64 (__fastcall **)(__int64, const char *))(*(_QWORD *)v11 + 96LL))(v11, "QueryPort"),
+          v5 = v12,
+          v12 != -1)
+      && (v13 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 2897240) + 88LL))(
+                  *(_QWORD *)(a1 + 2897240),
+                  v12),
+          v7 = *(unsigned int **)(v13 + 8),
+          *(_DWORD *)v13 == 4)
+      && v7 )
+    {
+      v14 = *v7;
+    }
+    else
+    {
+      v14 = 0;
+    }
+    v50 = v14;
+    v51 = (*(__int64 (__fastcall **)(_QWORD *, __int64, unsigned int *))(*MEMORY[0xD1C5D0] + 224LL))(
+            MEMORY[0xD1C5D0],
+            v5,
+            v7);
+    GameDirectory = Plat_GetGameDirectory();
+    _V_ComposeFileName(GameDirectory, v51, v63, 4096);
+    v17 = sub_5DEAD0(GameDirectory, v51, v16);
+    v18 = (const char *)v63;
+    sub_5DEF60(v17, v63, IPNetworkByteOrder, Port, v50);
+    v20 = MEMORY[0xD1C5B0];
+    if ( MEMORY[0xD1C5B0] )
+    {
+      v18 = "FinishedMapLoad";
+      (*(void (__fastcall **)(_QWORD *, const char *))(*MEMORY[0xD1C5B0] + 96LL))(MEMORY[0xD1C5B0], "FinishedMapLoad");
+    }
+    v21 = sub_5DEAD0(v20, v18, v19);
+    sub_5DEFA0(v21, 26, 0);
+    v22 = (_QWORD *)(dword_0 + 2);
+    if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)unk_A8C39C, 2) )
+    {
+      v24 = (*(unsigned int (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*v6 + 144LL))(*v6, 0);  // 0x90 = INetChannel_GetTotalPackets
+      v25 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(*(_QWORD *)*v6 + 136LL))(*v6, 0);  // 0x88 = INetChannel_GetTotalData
+      V_PrettifyMem(3, 0, (float)v25);
+      (*(void (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v6 + 144LL))(*v6, 1);  // 0x90 = INetChannel_GetTotalPackets
+      v26 = (float)(*(int (__fastcall **)(_QWORD, __int64))(*(_QWORD *)*v6 + 136LL))(*v6, 1);  // 0x88 = INetChannel_GetTotalData
+      V_PrettifyMem(3, 0, v26);
+      v27 = (**(__int64 (__fastcall ***)(_QWORD))*v6)(*v6);  // 0x0 = INetChannel_GetName
+      v22 = (_QWORD *)(dword_0 + 2);
+      LoggingSystem_Log(
+        (unsigned int)unk_A8C39C,
+        2,
+        "CL:  Signon traffic \"%s\":  incoming %s [%d netframes], outgoing %s [%d netframes]\n",
+        v27);
+      v23 = v24;
+    }
+    v28 = sub_4B0DE0(a1, 2, v23);
+    if ( v28 )
+      (*(void (__fastcall **)(__int64))(*(_QWORD *)v28 + 216LL))(v28);
+    if ( (unsigned int)GetSteamUniverse() != 1 || *(_DWORD *)(v8 + 28) == 2 )
+    {
+      v55 = -1;
+      v53[1] = 0;
+      v54 = 0;
+      v56 = -1;
+      v57 = -1082130432;
+      v58 = -1;
+      sub_318E20(&v59, 0, 0);
+      v61 |= 1u;
+      v53[0] = &off_A570F8;
+      v59 = off_A57140;
+      if ( !v62 )
+      {
+        v47 = (_QWORD *)(v60 & 0xFFFFFFFFFFFFFFFCLL);
+        if ( (v60 & 1) != 0 )
+          v47 = (_QWORD *)*v47;
+        v62 = sub_344D60(v47);
+      }
+      sub_4DE340();
+      v22 = v53;
+      (*(void (__fastcall **)(_QWORD, _QWORD *, __int64))(*(_QWORD *)*v6 + 320LL))(*v6, v53, 1);
+      v53[0] = &off_A4FE00;
+      v59 = off_A4FE48;
+      sub_32E890(&v59);
+    }
+    COM_TimestampedLog("*** Map Load Complete", v22);
+    v29 = CommandLine();
+    if ( (*(unsigned __int8 (__fastcall **)(__int64, __int64))(*(_QWORD *)v29 + 32LL))(v29, 208033588) )
+    {
+      if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)unk_A8C39C, 2) )
+        LoggingSystem_Log(
+          (unsigned int)unk_A8C39C,
+          2,
+          "ProfileMapLoad: ============================================================\n",
+          v30);
+      if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)unk_A8C39C, 2) )
+      {
+        Plat_FloatTime();
+        LoggingSystem_Log((unsigned int)unk_A8C39C, 2, "ProfileMapLoad: Map load complete @ %.2fsec\n", v48);
+      }
+      v31 = (*(__int64 (__fastcall **)(_QWORD *))(*MEMORY[0xD1C578] + 488LL))(MEMORY[0xD1C578]);
+      (*(void (__fastcall **)(__int64, _QWORD, const char *))(*(_QWORD *)v31 + 48LL))(
+        v31,
+        (unsigned int)unk_A8C39C,
+        "ProfileMapLoad: ");
+      if ( (unsigned __int8)LoggingSystem_IsChannelEnabled((unsigned int)unk_A8C39C, 2) )
+        LoggingSystem_Log(
+          (unsigned int)unk_A8C39C,
+          2,
+          "ProfileMapLoad: ============================================================\n",
+          v32);
+      v33 = CommandLine();
+      if ( !(*(unsigned __int8 (__fastcall **)(__int64, __int64))(*(_QWORD *)v33 + 32LL))(v33, 3368143839LL) )
+      {
+        Plat_ExitProcess(0);
+        JUMPOUT(0x4DF312);
+      }
+    }
+    v34 = CommandLine();
+    result = (*(__int64 (__fastcall **)(__int64, __int64, _QWORD))(*(_QWORD *)v34 + 24LL))(v34, 3803146772LL, 0);
+    if ( result )
+    {
+      v36 = (*(__int64 (__fastcall **)(_QWORD *, const char *, const char *, _QWORD))(*MEMORY[0xD1C550] + 104LL))(
+              MEMORY[0xD1C550],
+              "vidmemstats.txt",
+              "a",
+              0);
+      v37 = MEMORY[0xD1C550];
+      v38 = v36;
+      v39 = *(void (__fastcall **)(_QWORD *, __int64, const char *, const bool *))(*MEMORY[0xD1C550] + 448LL);
+      sub_4C6040(v53);
+      v40 = (const bool *)v53[0];
+      if ( !v53[0] )
+        v40 = &src;
+      v39(v37, v38, "%s:\n", v40);
+      if ( v53[0] )
+        CUtlString::FreeMemoryBlock((CUtlString *)v53);
+      v41 = 0;
+      v52 = 0.0;
+      while ( (int)CVProfile::GetNumCounters(&MEMORY[0xD7EA00]) > (int)v41 )
+      {
+        if ( (unsigned int)CVProfile::GetCounterGroup(&MEMORY[0xD7EA00], v41) == 2 )
+        {
+          CounterValue = CVProfile::GetCounterValue(&MEMORY[0xD7EA00], v41);
+          if ( CounterValue < 0 )
+            v43 = (float)(CounterValue & 1 | (unsigned int)((unsigned __int64)CounterValue >> 1))
+                + (float)(CounterValue & 1 | (unsigned int)((unsigned __int64)CounterValue >> 1));
+          else
+            v43 = (float)(int)CounterValue;
+          v44 = v43 * 0.00000095367432;
+          v52 = v52 + v44;
+          CounterName = (const char *)CVProfile::GetCounterName(&MEMORY[0xD7EA00], v41);
+          if ( !(unsigned int)_V_strnicmp_fast(CounterName, "TexGroup_Global_", 16) )
+            CounterName += 16;
+          (*(void (**)(_QWORD *, __int64, const char *, ...))(*MEMORY[0xD1C550] + 448LL))(
+            MEMORY[0xD1C550],
+            v38,
+            "%s: %0.3fMB\n",
+            CounterName,
+            v44);
+        }
+        ++v41;
+      }
+      (*(void (**)(_QWORD *, __int64, const char *, ...))(*MEMORY[0xD1C550] + 448LL))(
+        MEMORY[0xD1C550],
+        v38,
+        "vidmem total: %0.3fMB\n",
+        v52);
+      (*(void (__fastcall **)(_QWORD *, __int64, const char *))(*MEMORY[0xD1C550] + 448LL))(
+        MEMORY[0xD1C550],
+        v38,
+        "---------------------------------\n");
+      (*(void (__fastcall **)(_QWORD *, __int64))(*MEMORY[0xD1C550] + 112LL))(MEMORY[0xD1C550], v38);
+      result = (*(__int64 (__fastcall **)(_QWORD *, __int64, const char *, _QWORD))(*MEMORY[0xD1C2B8] + 208LL))(
+                 MEMORY[0xD1C2B8],
+                 5,
+                 "quit\n",
+                 0);
+    }
+    if ( unk_AD6E30 )
+    {
+      result = (*(__int64 (__fastcall **)(_QWORD))(*unk_AD6E30 + 96LL))(unk_AD6E30);
+      if ( (_BYTE)result )
+        return (*(__int64 (__fastcall **)(_QWORD, __int64))(*unk_AD6E30 + 328LL))(unk_AD6E30, 1);
+    }
+    return result;
+  }
