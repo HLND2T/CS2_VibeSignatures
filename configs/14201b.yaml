@@ -243,6 +243,24 @@ modules:
       - name: find-CNetChan_vtable
         expected_output:
           - CNetChan_vtable.{platform}.yaml
+      - name: find-NetMessageConnectionClosed_t_vtable
+        expected_output:
+          - NetMessageConnectionClosed_t_vtable.{platform}.yaml
+      - name: find-CNetChan_Shutdown
+        expected_output:
+          - CNetChan_Shutdown.{platform}.yaml
+        expected_input:
+          - CNetChan_vtable.{platform}.yaml
+          - NetMessageConnectionClosed_t_vtable.{platform}.yaml
+      - name: find-vcon_NetworkEncodingStats_t_vtable
+        expected_output:
+          - vcon_NetworkEncodingStats_t_vtable.{platform}.yaml
+      - name: find-CNetChan_StoreEncodingStatsInFrame
+        expected_output:
+          - CNetChan_StoreEncodingStatsInFrame.{platform}.yaml
+        expected_input:
+          - CNetChan_vtable.{platform}.yaml
+          - vcon_NetworkEncodingStats_t_vtable.{platform}.yaml
       - name: find-CNetChan_SendDataInternal
         optional_output:
           - CNetChan_SendDataInternal.{platform}.yaml
@@ -624,6 +642,20 @@ modules:
         shared: true
       - name: CNetChan_vtable
         category: vtable
+        shared: true
+      - name: NetMessageConnectionClosed_t_vtable
+        category: vtable
+      - name: CNetChan_Shutdown
+        category: vfunc
+        alias:
+          - CNetChan::Shutdown
+        shared: true
+      - name: vcon_NetworkEncodingStats_t_vtable
+        category: vtable
+      - name: CNetChan_StoreEncodingStatsInFrame
+        category: vfunc
+        alias:
+          - CNetChan::StoreEncodingStatsInFrame
         shared: true
       - name: CNetChan_InstallMessageFilter
         category: vfunc
