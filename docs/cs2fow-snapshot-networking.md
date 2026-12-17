@@ -37,4 +37,8 @@ All 12 requested member offsets match across the two binaries. The snapshot bloc
 
 The CS2FOW generator emits the engine binary size and CRC32 with the available function RVAs and member offsets for each platform. For 14201b, this includes all 11 runtime keys on Linux and 9 on Windows, plus all eight P1 offsets on both platforms. The current CS2FOW consumer still requires both lookup hooks to enable off-map encoding and uses snapshot removal on Windows. The P1 offsets are also available in the game-symbol snapshot. The current plugin still uses its header constants for those members.
 
-The finder accepts the audited hashes. A changed engine2 binary requires checking entry boundaries, call sites, layouts and hook compatibility again before adding its analysis sites.
+## Cross-version discovery
+
+The [finder](../ida_preprocessor_scripts/find-CS2FOW-SnapshotNetworking.py) searches the current engine binary using the previous platform's signatures. When a previous artifact is absent, the 14201b YAML supplies a search pattern. The finder checks unique hits, function entries, callers and related member accesses, then regenerates the records from current instructions. The load feeding the serializer read verifies the zero-offset server class pointer.
+
+If a signature or a structural check fails, use the [fallback Skill](../.claude/skills/find-CS2FOW-SnapshotNetworking/SKILL.md) to review the changed code. Review standalone lookup coverage when compiler inlining changes. Static checks cannot establish runtime hook compatibility.
