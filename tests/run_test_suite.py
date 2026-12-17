@@ -84,6 +84,7 @@ UNIT_MODULES = frozenset(
         "test_cs2ac_preprocessors",
         "test_damage_info_preprocessors",
         "test_cs2fow_gamedata",
+        "test_cs2fow_snapshot_networking",
         "test_define_inputfunc_preprocessor",
         "test_download_depot",
         "test_format_repo_files",
