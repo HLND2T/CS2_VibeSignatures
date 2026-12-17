@@ -16,7 +16,10 @@ records there. Preserve valid existing outputs and report conflicting evidence.
 
 ## Realworld Function References
 
-Read `docs/cs2fow-snapshot-networking.md` for the 14201b caller inventory and layout.
+Read the [annotated Windows and Linux disassembly](../../../docs/cs2fow-snapshot-networking.md#annotated-disassembly-for-fallback-analysis)
+in `docs/cs2fow-snapshot-networking.md`. Compare the argument flow, caller relationships and
+field accesses for each unresolved record with the current binary. Check the caller inventory
+above the examples when a lookup may have been inlined.
 Use the prior platform YAMLs or `bin_artifacts/14201b/engine/` as search hints. A signature
 can drift, collide, or land inside a different function. Verify each candidate against current
 callers, the decompiled body and decoded operands. Never transfer a historical RVA, size or
